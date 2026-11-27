@@ -1,0 +1,296 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",600);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	};
+	
+</script>
+
+</g> 
+<line x1=160 y1=50 x2=180 y2=50 stroke='blue' id=''/>
+ <line x1=220 y1=130 x2=240 y2=130 stroke='blue' />
+ <line x1=170 y1=50 x2=230 y2=130 stroke='blue' id=''/>
+<text x=225 y=100 id=''>&lscr; = &radic;(&hscr;&sup2; + &lscr;&sup2;)   පෛතගරස් ප්‍ර.</text>
+
+ <line x1=70 y1=130 x2=70 y2=50 stroke='blue' id=''/>
+ <line x1=60 y1=50 x2=80 y2=50 stroke='blue' />
+ <line x1=60 y1=130 x2=80 y2=130 stroke='blue' id=''/>
+
+ <text x=30 y=100 id=''>&hscr; = 8</text>
+
+ <g id='r3' >
+ <line x1=150 y1=150 x2=150 y2=170 stroke='blue' />
+ <line x1=210 y1=150 x2=210 y2=170 stroke='blue' />
+ <line x1=150 y1=160 x2=210 y2=160 stroke='blue' />
+ 
+ <text x=165 y=180 >&rscr; = 6</text>
+ </g>
+ 
+ <ellipse cx=150 cy=130 rx=58 ry=8 style="stroke:gray; fill:#fdd" id='elip'/>
+ 
+ <path d="M 150,50 210,130 Q150,145 90,130 L150,50" stroke='gray' fill='#ccc' opacity=0.5 />
+ 
+ <line x1=150 y1=50 x2=150 y2=130 stroke='gray' />
+ <line x1=150 y1=130 x2=210 y2=130 stroke='gray' />
+ <g  id='pic'  transform='translate(-150,-10)rotate(72 300 200)' opacity=0.5 style='display:none'>
+ <g id='con'></g>
+ <line x1=300 y1=200 x2=300 y2=300 stroke='gray' />
+ <line x1=300 y1=200 x2=300 y2=300 stroke='gray' id='lnn' transform='rotate(216 300,200)'/>
+ </g>
+ <script>
+ for(i=0;i<143; i++){
+ b=document.createElementNS('http://www.w3.org/2000/svg','line');
+	b.setAttribute("x1",300);
+	b.setAttribute("y1",200);
+	b.setAttribute("x2",300);
+	b.setAttribute("y2",300);
+	b.setAttribute("stroke-width","4");
+	b.setAttribute("stroke","#ccc");
+	b.setAttribute("transform","rotate("+(i+1)*-1+",300,200)");
+	con.appendChild(b);
+ a=document.createElementNS('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",300);
+	a.setAttribute("y1",298);
+	a.setAttribute("x2",300);
+	a.setAttribute("y2",300);
+	a.setAttribute("stroke-width","2");
+	a.setAttribute("stroke","gray");
+	a.setAttribute("transform","rotate("+(i+1)*-1+",300,200)");
+	con.appendChild(a);
+ 
+ 
+ }
+
+ </script>
+ <g id='ms1' style='display:none'>
+ <text x=250 y=220 fill='blue' >කේතුවේ වක්‍රපෘෂඨය(වෘත්ත ඛණ්ඩයකි)</text>
+ <text x=250 y=250 >මෙහි පරිධිය = පතුළේ  වෘත්ත පරිධිය</text>
+ 
+ <text x=140 y=280 >2&pi;&rscr;</text>
+ 
+ <text x=40 y=330 fill='blue'>පතුළ(වෘත්තයකි)</text>
+ </g>
+ <g transform='translate(0,-70)' id='ms2' style='display:none'>
+ <text x=250 y=350 >වෘත්ත ඛණ්ඩයේ පරිධිය  </text>
+ <line x1=250 y1=360 x2=390 y2=360 stroke='black' />
+ <text x=250 y=380 > එම වෘත්තයේ පරිධිය  </text>
+ <text x=400 y=365 > =  </text>
+ <text x=420 y=350 >2&pi;&rscr;  </text>
+ <line x1=420 y1=360 x2=450 y2=360 stroke='black' />
+ <text x=420 y=380 > 2&pi;&lscr; </text>
+ <text x=460 y=365 > =  </text>
+<text x=480 y=350 >&rscr;</text>
+<line x1=475 y1=360 x2=490 y2=360 stroke='black' />
+ <text x=480 y=380 >&lscr;</text>
+ 
+ <text x=250 y=410 > ඛණ්ඩයේ වර්ගඵලය  </text>
+ <line x1=250 y1=420 x2=390 y2=420 stroke='black' />
+ <text x=250 y=440 > එම වෘත්තයේ වර්ගඵලය  </text>
+ <text x=400 y=425 > =  </text>
+ <text x=420 y=410 > &nbsp; A  </text>
+ <line x1=420 y1=420 x2=450 y2=420 stroke='black' />
+ <text x=420 y=440 > &pi;&lscr;&sup2; </text>
+ <text x=460 y=425 > =  </text>
+<text x=480 y=410 >&rscr;</text>
+<line x1=475 y1=420 x2=490 y2=420 stroke='black' />
+ <text x=480 y=440 >&lscr;</text>
+ 
+ <text x=250 y=475 >(ඛණ්ඩයේ වර්ගඵලය) A</text>
+ 
+ <text x=420 y=465 > &pi; &lscr; &times; &lscr; </text>
+ <text x=400 y=475 > =  </text>
+<text x=468 y=465 >&times; &rscr;</text>
+<line x1=420 y1=470 x2=480 y2=470 stroke='black' />
+ <text x=450 y=485 >&lscr;</text>
+ 
+ <text x=250 y=515 >වක්‍රපෘෂ්ඨ වර්ගඵලය</text>
+ 
+ <text x=420 y=515 > &pi;&rscr;&lscr; </text>
+ <text x=400 y=515 > =  </text>
+ <text x=250 y=545 fill='red'>මුලු පෘෂ්ඨ වර්ගඵලය</text>
+ 
+ <text x=420 y=545 fill='red'> &pi;&rscr;&lscr; + &pi;&rscr;&sup2;</text>
+ <text x=400 y=545 fill='red'> =  </text>
+ 
+ </g>
+ <g id='bot' style='display:none'>
+ <circle cx=150 cy=400 r=60 fill='#fdd' stroke='gray' />
+ <circle cx=150 cy=400 r=2 fill='black'  />
+ </g>
+</svg></div>
+
+<script>
+function step1(){
+
+pic.style.display='block';
+bot.style.display='block';
+ms1.style.display='block';
+}
+function step2(){
+bx.style.display='block';
+
+}
+function step3(){
+ms2.style.display='block';
+ms3.style.display='block';
+}
+function cls(){
+bx.style.display='none';
+
+}
+function trang(){
+hed.innerHTML="&pi;&rscr;&lscr; + &pi;&rscr;&sup2;";
+}
+
+function trang2(){
+hed.innerHTML="කේතුවක පෘෂ්ඨ වර්ගඵලය";
+}
+	
+
+
+</script>
+
+
+
+<script>
+
+</script>
+
+  
+
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">කේතුවක පෘෂ්ඨ වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+
+<pre id=''>පතුළේ අරය(&rscr;) = 6 ඍජු උස (&hscr;)= 8</pre>
+<pre id='abox1'>ඇළ උස(&lscr;)= &radic;(&hscr;&sup2; + &lscr;&sup2;)=&radic;(8&sup2 + 6&sup2;)</pre>
+<pre id='' style='color:brown'>   &lscr;      = ඒකක 10</pre><span id='ms3' style='display:none'>
+<pre id=''>අරය 6 වෘත්ත පරිධිය=2&times;22/7&times;6=264/7</pre>
+<pre id=''>අරය 10 වෘත්ත පරිධිය=2&times;22/7&times;10=440/7</pre>
+<pre id='' style=''>අනුපාතය = 264/440 = 3/5  = &rscr;/&lscr;</pre>
+<pre id='' style=''>වක්‍රපෘෂ්ඨ වර්ගඵලය = &pi;&lscr;&sup2;&times;3/5</pre>
+<pre id='' style=''>           = 22/7&times;10&sup2;&times;3/5</pre>
+<pre id='' style='color:brown'>           = 1320/7 = ව.ඒ. 188.6</pre>
+<pre id='' style='color:brown;'>&pi;&rscr;&lscr;= 22/7&times;6&times;10=1320/7 &pi;&rscr;&sup2;=792/7</pre>
+<pre id='' style='color:red;border-bottom:double'>පෘෂ්ඨ වර්ගඵලය =188.6+113.1= 301.7</pre></span>
+</span>
+
+<div style='position:absolute;top:460px'>
+<button onclick='step1()'>පෘෂ්ඨ හඳුනා ගන්න</button> &nbsp; <button onclick='step2()'>&pi;&rscr;&lscr;</button>&nbsp; <button onclick='step3()'>පෘෂ්ඨ වර්ගඵලය</button>
+</div>
+<form style='position:absolute;top:460px;left:290px'><input type="submit" value="නැවත"  /></form>
+
+
+</div>
+
+<div id='bx' style='position:absolute;top:70px;left:25px;border:solid thin;border-radius:10px;background:#efe;display:none'>
+<div style='position:absolute;top:5px;left:465px;width:20px;height:20px;border-radius:3px;background:yellow;cursor:pointer;color:red;font-size:18px;' onclick='cls()'>&nbsp;&times;</div>
+<svg width='490px' height='350px'>
+<text x=70 y=25 style='font-size:24px'>කේතුවේ වක්‍රපෘෂ්ඨයේ වර්ගඵලය</text>
+<circle cx=150 cy=190 fill='none' r=110 stroke='brown' /> 
+<rect x=20 y=70 width=260 height=155 fill='#efe' />
+
+<g  id='pic2'  transform='translate(-150,-10)rotate(72 300 200)' opacity=0.5 >
+ <g id='con2'></g>
+ <line x1=300 y1=200 x2=300 y2=300 stroke='gray' />
+ <line x1=300 y1=200 x2=300 y2=300 stroke='gray' id='lnn2' transform='rotate(216 300,200)'/>
+ </g>
+ <script>
+ for(i=0;i<143; i++){
+ b1=document.createElementNS('http://www.w3.org/2000/svg','line');
+	b1.setAttribute("x1",300);
+	b1.setAttribute("y1",200);
+	b1.setAttribute("x2",300);
+	b1.setAttribute("y2",300);
+	b1.setAttribute("stroke-width","4");
+	b1.setAttribute("stroke","#ccc");
+	b1.setAttribute("transform","rotate("+(i+1)*-1+",300,200)");
+	con2.appendChild(b1);
+ a1=document.createElementNS('http://www.w3.org/2000/svg','line');
+	a1.setAttribute("x1",300);
+	a1.setAttribute("y1",298);
+	a1.setAttribute("x2",300);
+	a1.setAttribute("y2",300);
+	a1.setAttribute("stroke-width","2");
+	a1.setAttribute("stroke","gray");
+	a1.setAttribute("transform","rotate("+(i+1)*-1+",300,200)");
+	con2.appendChild(a1);
+}
+for(i=0;i<215; i++){	
+	
+ a2=document.createElementNS('http://www.w3.org/2000/svg','line');
+	a2.setAttribute("x1",300);
+	a2.setAttribute("y1",298);
+	a2.setAttribute("x2",300);
+	a2.setAttribute("y2",300);
+	a2.setAttribute("stroke-width","2");
+	a2.setAttribute("stroke","gray");
+	a2.setAttribute("transform","rotate("+(i+1)+",300,200)");
+	
+	con2.appendChild(a2);
+ 
+ }
+
+ </script>
+ <circle cx=150 cy=190 r=2 fill='black' />
+<text x=140 y=320  >2&pi;&rscr;</text>
+ <text x=90 y=200  >&lscr;</text>
+  
+</svg>
+<div style='position:absolute;top:30px;left:220px;'>
+<table style='font-size:18px' width='270px' border=0>
+<tr><td style='text-align:right'>මෙම වෘත්තයේ පරිධිය  </td><td>=</td><td style=''>2&pi;&lscr;</td></tr>
+<tr><td style='text-align:right'>වෘත්ත ඛණ්ඩයේ පරිධිය </td><td>=</td><td>  2&pi;&rscr; </td></tr>
+<tr><td  style='text-align:right' rowspan=2>&therefore; ඛණ්ඩයේ පරිධිය <br> මුලු වෘත්තයෙන් </td><td rowspan=2>=</td><td > 2&pi;&rscr;</td></tr>
+<tr><td style='border-top:solid thin'>2&pi;&lscr;</td></tr>
+<tr><td  style='text-align:right' rowspan=2>&nbsp;</td><td rowspan=2>=</td><td > &nbsp; &rscr;</td></tr>
+<tr><td style='border-top:solid thin'> &nbsp; &lscr;</td></tr>
+<tr><td  style='text-align:right' rowspan=2>&therefore; ඛණ්ඩයේ වර්ගඵලය </td><td rowspan=2>=</td><td > &rscr;&times;&pi;&lscr;&sup2;</td></tr>
+<tr><td style='border-top:solid thin'>&lscr;</td></tr>
+<tr><td>&nbsp;</td><td>=</td><td style='border-bottom:double'>&pi;&rscr;&lscr;</td></tr>
+</table></div>
+</div>
+
+
+</body></html>

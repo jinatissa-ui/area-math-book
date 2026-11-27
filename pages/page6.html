@@ -1,0 +1,392 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+<g id="layer2" transform="scale(0.8 1)" style="display:none">
+<g id='cup'>
+<path d="M164 60 Q155 65 160 70 L160 70 Q140 65 100 90 L100 90 Q90 120 160 160 L160 160 Q150 170 160 180L160 180 160 190 Q150 190 140 200 L140 200 162 200" stroke='none' fill='#efeeaf' />
+<path d="M100 90 164 90" stroke="#afafaf" fill="none" />
+<path d="M100 90 Q90 85 80 90 L80 90 Q70 120 120 132 L120 132" stroke="#afafaf" fill="none" style='stroke-width:2px' />
+<path d="M164 200 130 200 120 220 164 220" stroke="gray" fill="#5f5f5f" />
+
+</g>
+<use xlink:href="#cup" x="0" y="0" transform="translate(326, 0) scale(-1, 1) "/>
+
+<text x="250px" y="200px" fill='red' style="font-size:60px">ඔබ දක්ෂයි. </text>
+</g>
+<path d="M380 20 390 30 Q395 6 400 02 L400 02" stroke='red' fill='none' style='stroke-width:2;display:none' id="cre"/>
+<path d="M380 05 400 30 M380 30 L400 05" stroke='red' fill='none' style='stroke-width:2;display:none' id="wro"/>
+
+<text x=200 y=20 id="tans"></text>
+
+<text x=425 y=360 id="tx">h = 5</text>
+<line x1=475 y1=340 x2=485 y2=340 stroke='blue' id="lin2" />
+<line x1=480 y1=440 x2=480 y2=340 stroke='blue' id="lin" />
+<line x1=475 y1=440 x2=485 y2=440 stroke='blue'  />
+
+<text x=130 y=478 id="tx2">6</text>
+
+<line x1=100 y1=460 x2=100 y2=470 stroke='blue' id="ln" />
+<line x1=220 y1=460 x2=220 y2=470 stroke='blue' id="ln2" />
+
+
+<path d="M100,440 220,440 220,340 100,340 100,440" style='stroke:red;fill:yellow;fill-opacity: 0.3; 'id='pth'/>
+
+<circle cx=100 cy=440 r=3 id='circ' onmousedown='down()' onmouseup='up()' style='cursor:pointer'/>
+
+<circle cx=220 cy=440 r=3 id='circ2' onmousedown='down2()' onmouseup='up2()' style='cursor:pointer'/>
+
+<circle cx=220 cy=340 r=3 id='circ3' onmousedown='down3()' onmouseup='up3()' style='cursor:pointer'/>
+
+<circle cx=100 cy=340 r=3 id='circ4' onmousedown='down4()' onmouseup='up4()' style='cursor:pointer'/>
+
+<text x=50 y=495 id="box">තිත්  මත ක්ලික් කර ඇදීමෙන් ඍජුකෝණාස්‍රය වෙනස් කළ හැක.</text>
+<script>
+var p="";var q=""; var r="";var s="";
+function ups2(){p=0;q=0;r=0;s=0;  }
+
+function down(){p=1;  }
+function up(){p=0;   }
+
+function down2(){q=1; }
+function up2(){q=0;   }
+
+function down3(){r=1;  }
+function up3(){r=0;   }
+
+function down4(){s=1;  }
+function up4(){s=0;   }
+
+var a1x=100; var a1y=440;var b1x=220; var b1y=440;
+var c1x=220; var c1y=340;
+var d1x=100; var d1y=340;
+
+var h=5; var a=6; var area=30;
+function test(event){
+
+if(p==1){
+a1x=event.clientX-20;
+d1x=a1x;
+if(a1x>140)a1x=140;if(a1x<20)a1x=20;
+if(d1x>140)d1x=140;if(d1x<20)d1x=20;
+circ.setAttribute('cx',a1x);
+circ4.setAttribute('cx',d1x);
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+b1x +","+ b1y +" "+c1x+","+c1y+" "+a1x+","+d1y+" "+a1x+","+a1y+" ");
+
+a=eval(((b1x-a1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+abox.innerHTML="දිග	 = ඒකක  "+a;
+hbox.innerHTML="පළල	 = ඒකක "+h;
+a0box.innerHTML="පරිමිතිය	 = ("+a+" + "+h+")&times 2";
+areabox.innerHTML="පරිමිතිය 	 =  ඒකක "+((a+h)*2).toFixed(1);
+
+ln.setAttribute("x1",a1x);
+ln.setAttribute("x2",a1x);
+tx2.setAttribute("x",(b1x+a1x)/2);
+}else{
+circ.setAttribute('cx',a1x);
+circ4.setAttribute('cx',a1x);
+}
+
+if(q==1){
+b1x=event.clientX-20;
+c1x=b1x;
+if(b1x>460)b1x=460;if(b1x<160)b1x=160;
+if(c1x>460)c1x=460;if(c1x<160)c1x=160;
+
+circ2.setAttribute('cx',b1x);
+circ3.setAttribute('cx',c1x);
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+b1x +","+ b1y +" "+b1x+","+c1y+" "+d1x+","+d1y+" "+a1x+","+a1y+" ");
+
+
+a=eval(((b1x-a1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+
+ln2.setAttribute("x1",b1x);
+ln2.setAttribute("x2",b1x);
+tx2.setAttribute("x",(b1x+a1x)/2);
+abox.innerHTML="දිග	 = ඒකක  "+a;
+hbox.innerHTML="පළල	 = ඒකක "+h;
+a0box.innerHTML="පරිමිතිය = ("+a+" + "+h+")&times; 2";
+areabox.innerHTML="පරිමිතිය 	 =  ඒකක "+((a+h)*2).toFixed(1);
+
+}else{
+circ2.setAttribute('cx',b1x);
+circ3.setAttribute('cx',b1x);
+
+}
+
+if(r==1){
+c1x=event.clientX-20;
+c1y=event.clientY-65;
+
+b1x=c1x;
+d1y=c1y;
+if(c1x>460)c1x=460;if(c1x<160)c1x=160;
+if(c1y>420)c1y=420;if(c1y<20)c1y=20;
+if(d1y>420)d1y=420;if(d1y<20)d1y=20;
+circ2.setAttribute('cx',c1x);
+circ3.setAttribute('cx',c1x);
+circ3.setAttribute('cy',c1y);
+circ4.setAttribute('cy',c1y);
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+c1x +","+ b1y +" "+c1x+","+c1y+" "+d1x+","+c1y+" "+a1x+","+a1y+" ");
+a=eval(((b1x-a1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+
+ln2.setAttribute("x1",b1x);
+ln2.setAttribute("x2",b1x);
+tx2.setAttribute("x",(b1x+a1x)/2);
+lin.setAttribute('y2',c1y);
+lin2.setAttribute('y1',c1y);
+lin2.setAttribute('y2',c1y);
+tx.setAttribute("y",c1y);
+h=eval(((440-c1y)/20).toFixed(1));
+tx.innerHTML="h = "+ h;
+abox.innerHTML="දිග	 = ඒකක  "+a;
+hbox.innerHTML="පළල	 = ඒකක "+h;
+a0box.innerHTML="පරිමිතිය = ("+a+" + "+h+")&times; 2";
+areabox.innerHTML="පරිමිතිය 	 =  ඒකක "+((a+h)*2).toFixed(1);
+}else{
+circ2.setAttribute('cx',c1x);
+circ3.setAttribute('cx',c1x);
+circ3.setAttribute('cy',c1y);
+circ4.setAttribute('cy',c1y);
+}
+if(s==1){
+d1x=event.clientX-20;
+d1y=event.clientY-65;
+a1x=d1x;
+c1y=d1y;
+if(c1x>460)c1x=460;if(c1x<160)c1x=160;
+if(d1y>420)d1y=420;if(d1y<20)d1y=20;
+if(c1y>420)c1y=420;if(c1y<20)c1y=20;
+if(d1x>140)d1x=140;if(d1x<20)d1x=20;
+if(a1x>140)a1x=140;if(a1x<20)a1x=20;
+circ4.setAttribute('cx',d1x);
+circ4.setAttribute('cy',d1y);
+
+circ3.setAttribute('cy',c1y);
+circ.setAttribute('cx',a1x);
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+b1x +","+ b1y +" "+c1x+","+c1y+" "+d1x+","+d1y+" "+a1x+","+a1y+" ");
+
+a=eval(((b1x-a1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+ln.setAttribute("x1",a1x);
+ln.setAttribute("x2",a1x);
+tx2.setAttribute("x",(b1x+d1x)/2);
+
+lin.setAttribute('y2',c1y);
+lin2.setAttribute('y1',c1y);
+lin2.setAttribute('y2',c1y);
+tx.setAttribute("y",c1y);
+h=eval(((440-c1y)/20).toFixed(1));
+tx.innerHTML="h = "+ h;
+abox.innerHTML="දිග	 = ඒකක  "+a;
+hbox.innerHTML="පළල	 = ඒකක "+h;
+a0box.innerHTML="පරිමිතිය = ("+a+" + "+h+")&times; 2";
+areabox.innerHTML="පරිමිතිය 	 =  ඒකක "+((a+h)*2).toFixed(1);
+
+}else{
+
+circ4.setAttribute('cx',d1x);
+circ4.setAttribute('cy',d1y);
+
+circ3.setAttribute('cy',d1y);
+circ.setAttribute('cx',a1x);
+
+}
+
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක පරිමිතිය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක පරිමිතිය";
+}
+
+}
+
+function trang(){
+if(a==h){hed.innerHTML="දිග &times;4"}else{
+hed.innerHTML="(දිග + පළල)&times; 2  ";
+}
+}
+
+function trang2(){
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක පරිමිතිය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක පරිමිතිය";
+}
+}
+
+
+var num=0;var dnum=""; var darea=""; var dheight="";var duanswer=""; var danswer="";
+function ex(){
+box.style.display='none';
+num++;if(num>10)
+{num=0;btn1.disabled='disabled';}
+exs.style.display='block';
+act.style.display='none';
+btn1.disabled="disabled";
+btn2.disabled=false;
+cre.style.display="none";
+wro.style.display="none";
+tans.style.display="none";
+layer1.setAttribute("style","display:none");
+circ.setAttribute("style","display:none");
+circ2.setAttribute("style","display:none");
+circ3.setAttribute("style","display:none");
+circ4.setAttribute("style","display:none");
+
+var na1x=(1+Math.floor(Math.random() * 7))*20;
+var nb1x=(10+Math.floor(Math.random() * 10))*20;
+
+var nc1y=(1+Math.floor(Math.random() * 19))*20;
+
+
+
+
+pth.setAttribute('d',"M"+na1x+","+440+"  "+nb1x +","+ 440 +" "+nb1x+","+nc1y+" "+na1x+","+nc1y+" "+na1x+","+440+" ");
+
+lin.setAttribute('y2',nc1y);
+lin2.setAttribute('y1',nc1y);
+lin2.setAttribute('y2',nc1y);
+tx.setAttribute("y",nc1y);
+h=eval(((440-nc1y)/20).toFixed(1));
+tx.innerHTML="h = "+ h;
+a=eval(((nb1x-na1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+ln.setAttribute("x1",na1x);
+ln.setAttribute("x2",na1x);
+ln2.setAttribute("x1",nb1x);
+ln2.setAttribute("x2",nb1x);
+tx2.setAttribute("x",(nb1x+na1x)/2);
+//------------------table---
+
+dnum=eval("dn"+num);
+darea=eval("da"+num);
+dheight=eval("dh"+num);
+duanswer=eval("duans"+num);
+danswer=eval("dans"+num);
+dnum.innerHTML=num;
+darea.innerHTML=a;
+dheight.innerHTML=h;
+
+}
+var mark=0;
+function answ(){
+btn2.disabled="disabled";
+btn1.disabled=false;
+var ans=prompt("දිග  =  "+ a +"\n"+ "පළල = "+ h+"\n"+ "පරිමිතිය ඒකක","?");
+duanswer.innerHTML=ans;
+danswer.innerHTML=((a+h)*2).toFixed(1);
+tans.style.display="block";
+tans.innerHTML= "වර්ගඵලය වර්ගඒකක "+ans;
+	if(eval(ans)==eval(((a+h)*2).toFixed(1)))	{duanswer.bgColor="yellow";danswer.bgColor="yellow";	
+cre.style.display="block";mark++;
+if(num>9){
+marks.innerHTML=((mark)*10) +"%";
+
+btn1.disabled='disabled';btn2.disabled="disabled";
+	}
+}else 	{
+if(num>9){
+marks.innerHTML=((mark)*10) +"%";
+
+btn1.disabled='disabled';btn2.disabled="disabled";
+	}
+
+duanswer.bgColor="red";danswer.bgColor="yellow";
+wro.style.display="block";
+};
+
+}
+</script>
+
+
+
+</svg>
+</div>
+<script>
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ඍජුකෝණාස්‍රයක පරිමිතිය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<pre id='abox'>දිග	= ඒකක 6</pre>
+<pre id='hbox'>පළල	= ඒකක 5</pre>
+<pre id='a0box'>පරිමිතිය	= (6 + 5) &times; 2 </pre>
+<pre id='areabox' style='color:brown'>පරිමිතිය	=  ඒකක 22</pre>
+</span>
+<button onclick="ex()" id="btn1"  style=''>අභ්‍යාස</button>
+<button onclick="answ()" id="btn2" disabled='disabled' style=''>පිළිතුර</button>
+
+<span id="exs" style="display:none">
+<div style="width:70px;height:70px;border:solid thin;color:red;border-radius:35px;text-align:center;margin-left:75%;"> <br><font id='marks' size=5 color='red'></font></div>
+<pre id="tab" >
+<table border='1px' style='border-collapse:collapse'>
+<tr><th> අංක </th><th> දිග </th><th> පළල</th><th> ඔබේ <br>පිළිතුර</th><th> නිවැරදි<br> පිළිතුර</th></tr>
+<tr><th id="dn1"></th><th id="da1"></th><th id="dh1"></th><th id="duans1"></th><th id="dans1"></th></tr>
+<tr><th id="dn2"></th><th id="da2"></th><th id="dh2"></th><th id="duans2"></th><th id="dans2"></th></tr>
+<tr><th id="dn3"></th><th id="da3"></th><th id="dh3"></th><th id="duans3"></th><th id="dans3"></th></tr>
+<tr><th id="dn4"></th><th id="da4"></th><th id="dh4"></th><th id="duans4"></th><th id="dans4"></th></tr>
+<tr><th id="dn5"></th><th id="da5"></th><th id="dh5"></th><th id="duans5"></th><th id="dans5"></th></tr>
+<tr><th id="dn6"></th><th id="da6"></th><th id="dh6"></th><th id="duans6"></th><th id="dans6"></th></tr>
+<tr><th id="dn7"></th><th id="da7"></th><th id="dh7"></th><th id="duans7"></th><th id="dans7"></th></tr>
+<tr><th id="dn8"></th><th id="da8"></th><th id="dh8"></th><th id="duans8"></th><th id="dans8"></th></tr>
+<tr><th id="dn9"></th><th id="da9"></th><th id="dh9"></th><th id="duans9"></th><th id="dans9"></th></tr>
+<tr><th id="dn10"></th><th id="da10"></th><th id="dh10"></th><th id="duans10"></th><th id="dans10"></th></tr>
+
+</table>
+<form><input type="submit" value="නැවත"  /></form>
+
+</pre></span>
+
+
+</div>
+
+
+
+</body></html>

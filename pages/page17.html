@@ -1,0 +1,545 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+<g id="layer2" transform="scale(0.8 1)" style="display:none">
+<g id='cup'>
+<path d="M164 60 Q155 65 160 70 L160 70 Q140 65 100 90 L100 90 Q90 120 160 160 L160 160 Q150 170 160 180L160 180 160 190 Q150 190 140 200 L140 200 162 200" stroke='none' fill='#efeeaf' />
+<path d="M100 90 164 90" stroke="#afafaf" fill="none" />
+<path d="M100 90 Q90 85 80 90 L80 90 Q70 120 120 132 L120 132" stroke="#afafaf" fill="none" style='stroke-width:2px' />
+<path d="M164 200 130 200 120 220 164 220" stroke="gray" fill="#5f5f5f" />
+
+</g>
+<use xlink:href="#cup" x="0" y="0" transform="translate(326, 0) scale(-1, 1) "/>
+
+<text x="250px" y="200px" fill='red' style="font-size:60px">ඔබ දක්ෂයි. </text>
+</g>
+<path d="M380 20 390 30 Q395 6 400 02 L400 02" stroke='red' fill='none' style='stroke-width:2;display:none' id="cre"/>
+<path d="M380 05 400 30 M380 30 L400 05" stroke='red' fill='none' style='stroke-width:2;display:none' id="wro"/>
+
+<text x=200 y=20 id="tans"></text>
+<g id='box'>
+<text x=5 y=400 id="tx" >4</text>
+<line x1=15 y1=360 x2=25 y2=360 stroke='blue' id="lin2" />
+
+<line x1=15 y1=440 x2=25 y2=440 stroke='blue'  />
+
+<text x=73 y=478 id="tx2">4</text>
+
+<line x1=40 y1=460 x2=40 y2=470 stroke='blue' id="ln" />
+<line x1=120 y1=460 x2=120 y2=470 stroke='blue' id="ln2" />
+
+<text x=148 y=430 id="tx3">4</text>
+
+ 
+
+<path d="M40,440 80,400 80,320 40,360 40,440" style='stroke:red;fill:#f88;fill-opacity: 0.3; 'id='pth1'/>
+
+<path d="M80,400 160,400 160,320 80,320 80,400" style='stroke:red;fill:#f88;fill-opacity: 0.3; 'id='pth2'/>
+
+<path d="M120,440 160,400 160,320 120,360 120,440" style='stroke:red;fill:#f88;fill-opacity: 0.8; 'id='pth3'/>
+
+<path d="M40,440 120,440 120,360 40,360 40,440" style='stroke:red;fill:#5f5;fill-opacity: 0.8; 'id='pth4'/>
+
+<path d="M40,360 120,360 160,320 80,320 40,360" style='stroke:red;fill:#5ff;fill-opacity: 0.8; 'id='pth5'/>
+
+
+<circle cx=80 cy=400 r=3 id='cir1'   style='cursor:pointer' fill='gray'/>
+
+
+<circle cx=160 cy=400 r=3 id='cir2' onmousedown='down1()' onmouseup='upp1()' style='cursor:pointer' fill='red'> </circle>
+
+<circle cx=160 cy=320 r=3 id='cir3' onmousedown='down2()' onmouseup='upp2()' style='cursor:pointer' fill='red'>
+</circle>
+
+<circle cx=80 cy=320 r=3 id='cir4' onmousedown='down3()' onmouseup='upp3()' style='cursor:pointer' fill='red'>
+ </circle>
+
+<text x=170 y=310 id="txx2" >&#8599;</text>
+<text x=170 y=404 id="txx1" >&rarr;</text>
+<text x=76 y=305 id="txx3" >&uarr;</text>
+
+<circle cx=40 cy=440 r=3 id='circ1'  style='cursor:pointer'/>
+
+<circle cx=120 cy=440 r=3 id='circ2'  style='cursor:pointer'/>
+
+<circle cx=120 cy=360 r=3 id='circ3'   style='cursor:pointer'/>
+
+<circle cx=40 cy=360 r=3 id='circ4' style='cursor:pointer'/>
+
+</g>
+
+</svg>
+</div>
+
+
+<script>
+var p="";var q=""; var r="";
+function ups2(){p=0;q=0;r=0;  }
+
+function down1(){p=1;  }
+function upp1(){p=0;   }
+
+function down2(){q=1; }
+function upp2(){q=0;   }
+
+function down3(){r=1;  }
+function upp3(){r=0;   }
+
+
+
+var aax=40; var aay=440;
+var bbx=120; var bby=440;
+var ccx=120; var ccy=360;
+var ddx=40; var ddy=360;
+
+var eex=80; var eey=400;
+var ffx=160; var ffy=400;
+var ggx=160; var ggy=320;
+var hhx=80; var hhy=320;
+var xx=160;  var yy=320;
+var xxx=80; var yyy=80; 
+var h=4; var a=4; var area=64;var b=4
+function test(event){
+
+if(p==1){
+ffx=event.clientX-20;
+
+if(bbx<40){window.open('page9.html','_self')}
+
+
+
+xx=ffx
+xxx=ggx-hhx
+
+yyy=eey-hhy;
+xxx=ffx-eex;
+
+//xx=ffx
+//xxx=ggx-hhx
+
+//yyy=eey-hhy;
+//xxx=ffx-eex;
+
+
+ggy=hhy
+//yyy=eey-hhy
+yy=hhy
+
+
+
+
+
+
+bbx=aax+(ffx-eex);
+ggx=ffx;
+ccx=aax+(ffx-eex);
+
+
+cir2.setAttribute('cx',ffx);
+cir3.setAttribute('cx',ffx);
+circ2.setAttribute('cx',bbx);
+circ3.setAttribute('cx',ccx);
+
+txx1.setAttribute('x',ffx+10)
+
+txx2.setAttribute('x',ffx+10)
+txx2.setAttribute('y',ggy-10)
+
+
+pth3.setAttribute('d',"M"+bbx+","+bby+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+ccx+","+ccy+" "+bbx+","+bby+" ");
+
+pth4.setAttribute('d',"M"+aax+","+aay+"  "+bbx +","+ bby +" "+ccx+","+ccy+" "+ddx+","+ddy+" "+aax+","+aay+" ");
+
+pth2.setAttribute('d',"M"+eex+","+eey+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+eex+","+eey+" ");
+
+pth5.setAttribute('d',"M"+ddx+","+ddy+"  "+ccx +","+ ccy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+ddx+","+ddy+" ");
+
+
+a=eval(((bbx-aax)/20).toFixed(1));
+
+tx2.innerHTML=""+a;
+abox.innerHTML="දිග	 = ඒකක  "+a;
+bbox.innerHTML="පළල	 = ඒකක "+b;
+hbox.innerHTML="උස	 = ඒකක "+h;
+a0box.innerHTML="පරිමාව	 = "+a+" &times; "+b+" &times; "+h;
+areabox.innerHTML="පරිමාව 	 =  ඝන ඒකක "+((a*b*h)).toFixed(1);
+
+ln2.setAttribute("x1",bbx);
+ln2.setAttribute("x2",bbx);
+tx2.setAttribute("x",(bbx+aax)/2);
+tx3.setAttribute("x",(bbx+(ffx-bbx)/2)+20);
+}else{
+//cir2.setAttribute('cx',ffx);
+//cir3.setAttribute('cx',ffx);
+//circ2.setAttribute('cx',ffx-40);
+//circ3.setAttribute('cx',ffx-40);
+
+
+}
+
+if(q==1){
+ggx=event.clientX-20;
+ggy=event.clientY-65;
+
+if(hhx<40){window.open('page9.html','_self')}
+//if(tx3.innerHTML<0.5){ggx=160;  ggy=320;}
+//ggy=((ggx+ggx)*-1)+640
+//ggy=480-ggx;
+
+ggy=xx+(yy-ggx);
+
+
+
+
+//if(ffx<80){ffx=80}
+yyy=eey-hhy;
+xxx=ffx-eex;
+cir3.setAttribute('cx',ggx);
+cir3.setAttribute('cy',ggy);
+
+
+txx2.setAttribute('x',ggx+10)
+txx2.setAttribute('y',ggy-10)
+
+
+
+
+
+
+
+
+cir4.setAttribute('cx',ggx-(xxx));
+cir4.setAttribute('cy',ggy);
+
+
+
+txx3.setAttribute('x',(ggx-xxx))
+txx3.setAttribute('y',(ggy-20))
+
+
+cir1.setAttribute('cx',ggx-(xxx));
+cir1.setAttribute('cy',ggy+yyy);
+
+cir2.setAttribute('cx',ggx);
+cir2.setAttribute('cy',ggy+yyy);
+
+txx1.setAttribute('x',ggx+15)
+txx1.setAttribute('y',ggy+yyy+5)
+
+
+
+
+eex=ggx-xxx; eey=ggy+yyy;
+ffx=ggx; ffy=ggy+yyy;
+hhx=ggx-xxx; hhy=ggy;
+
+
+
+
+
+
+pth1.setAttribute('d',"M"+aax+","+aay+"  "+eex +","+ eey +" "+hhx+","+hhy+" "+ddx+","+ddy+" "+aax+","+aay+" ");
+
+pth2.setAttribute('d',"M"+eex+","+eey+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+eex+","+eey+" ");
+
+pth3.setAttribute('d',"M"+bbx+","+bby+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+ccx+","+ccy+" "+bbx+","+bby+" ");
+
+pth5.setAttribute('d',"M"+ddx+","+ddy+"  "+ccx +","+ ccy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+ddx+","+ddy+" ");
+
+
+b=eval(((ffx-bbx)*2/20).toFixed(1));
+tx3.innerHTML=b;
+
+//ln2.setAttribute("x1",b1x);
+//ln2.setAttribute("x2",b1x);
+tx3.setAttribute("x",((bbx+(ffx-bbx)/2)+20));
+tx3.setAttribute("y",ffy+(bby-ffy)/2);
+abox.innerHTML="දිග	 = ඒකක  "+a;
+bbox.innerHTML="පළල	 = ඒකක "+b;
+hbox.innerHTML="උස	 = ඒකක "+h;
+a0box.innerHTML="පරිමාව	 = "+a+" &times; "+b+" &times; "+h;
+areabox.innerHTML="පරිමාව 	 =  ඝන ඒකක "+((a*b*h)).toFixed(1);
+
+
+}else{
+
+
+}
+
+if(r==1){
+
+hhy=event.clientY-65;
+
+if(ddy>440){window.open('page9.html','_self')}
+
+
+
+xx=ffx
+xxx=ggx-hhx
+
+yyy=eey-hhy;
+xxx=ffx-eex;
+
+
+ggy=hhy
+yyy=eey-hhy
+yy=hhy
+
+
+cir4.setAttribute('cx',hhx);
+cir4.setAttribute('cy',hhy);
+//cir3.setAttribute('cx',ggx);
+cir3.setAttribute('cy',ggy);
+txx2.setAttribute('x',ggx+10)
+txx2.setAttribute('y',ggy-10)
+txx3.setAttribute('y',hhy-20)
+
+ccy=bby-(eey-hhy)
+circ3.setAttribute('cy',ccy);
+
+ddy=bby-(eey-hhy)
+circ4.setAttribute('cy',ddy);
+
+
+pth5.setAttribute('d',"M"+ddx+","+ddy+"  "+ccx +","+ ccy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+ddx+","+ddy+" ");
+
+pth1.setAttribute('d',"M"+aax+","+aay+"  "+eex +","+ eey +" "+hhx+","+hhy+" "+ddx+","+ddy+" "+aax+","+aay+" ");
+
+pth2.setAttribute('d',"M"+eex+","+eey+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+hhx+","+hhy+" "+eex+","+eey+" ");
+
+pth3.setAttribute('d',"M"+bbx+","+bby+"  "+ffx +","+ ffy +" "+ggx+","+ggy+" "+ccx+","+ccy+" "+bbx+","+bby+" ");
+
+pth4.setAttribute('d',"M"+aax+","+aay+"  "+bbx +","+ bby +" "+ccx+","+ccy+" "+ddx+","+ddy+" "+aax+","+aay+" ");
+
+//a=eval(((b1x-a1x)/20).toFixed(1));
+//tx2.innerHTML=""+a;
+
+//ln2.setAttribute("x1",b1x);
+//ln2.setAttribute("x2",b1x);
+//tx2.setAttribute("x",(b1x+a1x)/2);
+//lin.setAttribute('y2',c1y);
+lin2.setAttribute('y1',ccy);
+lin2.setAttribute('y2',ccy);
+tx.setAttribute("y",ccy+((aay-ccy)/2));
+h=eval(((440-ccy)/20).toFixed(1));
+tx.innerHTML= h;
+
+abox.innerHTML="දිග	 = ඒකක  "+a;
+bbox.innerHTML="පළල	 = ඒකක "+b;
+hbox.innerHTML="උස	 = ඒකක "+h;
+a0box.innerHTML="පරිමාව	 = "+a+" &times; "+b+" &times; "+h;
+areabox.innerHTML="පරිමාව 	 =  ඝන ඒකක "+((a*b*h)).toFixed(1);
+
+}else{
+
+}
+
+
+if(a==h && a==b){hed.innerHTML="ඝණකයක පරිමාව";}else{
+hed.innerHTML="ඝණකාභයක පරිමාව";
+}
+
+}
+
+function trang(){
+if(a==h && a==b){hed.innerHTML="දිග &sup3;"}else{
+hed.innerHTML="දිග &times; පළල  &times; උස  ";
+}
+}
+
+function trang2(){
+if(a==h && a==b){hed.innerHTML="ඝණකයක පරිමාව";}else{
+hed.innerHTML="ඝණකාභයක පරිමාව";
+}
+}
+
+
+var num=0;var dnum=""; var darea=""; var dheight="";var duanswer=""; var danswer="";
+function ex(){ 
+a=0;hed.innerHTML="ඝණකාභයක පරිමාව";
+num++;if(num>10)
+{num=0;btn1.disabled='disabled';}
+
+
+exs.style.display='block';
+act.style.display='none';
+btn1.disabled="disabled";
+btn2.disabled=false;
+cre.style.display="none";
+wro.style.display="none";
+tans.style.display="none";
+layer1.setAttribute("style","display:none");
+box.style.display='none';
+
+dnum=eval("dn"+num);
+dl=eval("da"+num);
+db=eval("pa"+num);
+dh=eval("ua"+num);
+duanswer=eval("duans"+num);
+
+dcw=eval("cw"+num);
+
+dnum.innerHTML=num;
+
+
+if (num==1){
+cubebox.innerHTML="<img src='../images/cube1.png' style='position:absolute;top:300px' />";
+dl.innerHTML=10;db.innerHTML=6;dh.innerHTML=4;
+}
+else if (num==2){
+cubebox.innerHTML="<img src='../images/cube2.png' style='position:absolute;top:200px' />";
+dl.innerHTML=8;db.innerHTML=6;dh.innerHTML=9;
+}
+else if (num==3){
+cubebox.innerHTML="<img src='../images/cube3.png' style='position:absolute;top:350px' />";
+dl.innerHTML=9;db.innerHTML=4;dh.innerHTML=3;
+}
+else if (num==4){
+cubebox.innerHTML="<img src='../images/cube4.png' style='position:absolute;top:200px' />";
+dl.innerHTML=9;db.innerHTML=9;dh.innerHTML=9;
+}
+else if (num==5){
+cubebox.innerHTML="<img src='../images/cube5.png' style='position:absolute;top:200px' />";
+dl.innerHTML=12;db.innerHTML=16;dh.innerHTML=4;
+}
+else if (num==6){
+cubebox.innerHTML="<img src='../images/cube6.png' style='position:absolute;top:320px' />";
+dl.innerHTML=6;db.innerHTML=6;dh.innerHTML=5;
+}
+else if (num==7){
+cubebox.innerHTML="<img src='../images/cube7.png' style='position:absolute;top:120px' />";
+dl.innerHTML=5;db.innerHTML=4;dh.innerHTML=16;
+}
+
+else if (num==8){
+cubebox.innerHTML="<img src='../images/cube8.png' style='position:absolute;top:130px' />";
+dl.innerHTML=14;db.innerHTML=2;dh.innerHTML=16;
+}
+else if (num==9){
+cubebox.innerHTML="<img src='../images/cube9.png' style='position:absolute;top:200px' />";
+dl.innerHTML=15;db.innerHTML=10;dh.innerHTML=7;
+}
+else if (num==10){
+cubebox.innerHTML="<img src='../images/cube10.png' style='position:absolute;top:270px' />";
+dl.innerHTML=12.5;db.innerHTML=5.2;dh.innerHTML=6;
+}
+//------------------table---
+
+
+
+
+}
+var mark=0;
+function answ(){
+btn1.disabled=false;
+btn2.disabled=true;
+var ar=new Array(240,432,108,729,768,180,320,448,1050,390);
+var dans=prompt("දිග = "+dl.innerHTML+"\nපළල = "+db.innerHTML+"\nඋස = "+dh.innerHTML+"\nපරිමාව ඝන ඒකක:","?");
+duanswer.innerHTML=dans;
+dcw.style.color='red';
+if(duanswer.innerHTML==ar[num-1]){dcw.innerHTML="&check;";mark=mark+10;}else{dcw.innerHTML="&cross;"}
+
+if(num==10){num=0;
+marks.innerHTML=mark+"%"; 
+btn2.disabled=true;
+btn1.disabled=true;
+cubebox.innerHTML='';
+if(mark>=80){layer2.style.display='block';}
+}
+
+}
+
+
+</script>
+
+
+
+
+<script>
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ඝණකයක පරිමාව </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<pre id='abox'>දිග	= ඒකක 4</pre>
+<pre id='bbox'>පළල	= ඒකක 4</pre>
+<pre id='hbox'>උස	= ඒකක 4</pre>
+<pre id='a0box'>පරිමාව	= 4 &times; 4 &times; 4 ;</pre>
+<pre id='areabox' style='color:brown'>පරිමාව	=  ඝන ඒකක 64</pre>
+</span>
+<button onclick="ex()" id="btn1"  style=''>අභ්‍යාස</button>
+<button onclick="answ()" id="btn2" disabled='disabled' style=''>පිළිතුර</button>
+
+<span id="exs" style="display:none">
+<div style="width:70px;height:70px;border:solid thin;color:red;border-radius:35px;text-align:center;margin-left:75%;"> <br><font id='marks' size=5 color='red'></font></div>
+<pre id="tab" >
+<table border='1px' style='border-collapse:collapse'>
+<tr><th> අංක </th><th> දිග</th><th> පළල</th><th>උස</th><th>පරිමාව</th><th></th></tr>
+<tr><th id="dn1"></th><th id="da1"></th><th id="pa1"></th><th id="ua1"></th></th><th id="duans1"></th><th id='cw1'></th></tr>
+<tr><th id="dn2"></th><th id="da2"></th><th id="pa2"></th><th id="ua2"></th></th><th id="duans2"></th><th id='cw2'></th></tr>
+<tr><th id="dn3"></th><th id="da3"></th><th id="pa3"></th><th id="ua3"></th><th id="duans3"></th><th id='cw3'></th></tr>
+<tr><th id="dn4"></th><th id="da4"></th><th id="pa4"></th><th id="ua4"></th><th id="duans4"></th><th id='cw4'></th></tr>
+<tr><th id="dn5"></th><th id="da5"></th><th id="pa5"></th><th id="ua5"></th><th id="duans5"></th><th id='cw5'></th></tr>
+
+<tr><th id="dn6"></th><th id="da6"></th><th id="pa6"></th><th id="ua6"></th><th id="duans6"></th><th id='cw6'></th></tr>
+<tr><th id="dn7"></th><th id="da7"></th><th id="pa7"></th><th id="ua7"></th><th id="duans7"></th><th id='cw7'></th></tr>
+<tr><th id="dn8"></th><th id="da8"></th><th id="pa8"></th><th id="ua8"></th><th id="duans8"></th><th id='cw8'></th></tr>
+<tr><th id="dn9"></th><th id="da9"></th><th id="pa9"></th><th id="ua9"></th><th id="duans9"></th><th id='cw9'></th></tr>
+<tr><th id="dn10"></th><th id="da10"></th><th id="pa10"></th><th id="ua10"></th><th id="duans10"></th><th id='cw10'></th></tr>
+
+</table>
+<form style='position:absolute;top:440px;left:10px;'><input type="submit" value="නැවත"  /></form>
+
+</pre></span>
+
+
+</div>
+
+
+<span id='cubebox' style='position:absolute;left:40px'></span>
+
+</body></html>

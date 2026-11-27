@@ -1,0 +1,141 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",600);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	};
+	
+</script>
+
+</g> 
+
+
+
+ <line x1=150 y1=350 x2=170 y2=350 stroke='blue' id='ln1'/>
+ <line x1=150 y1=350 x2=170 y2=350 stroke='blue' />
+ <line x1=160 y1=350 x2=160 y2=350 stroke='blue' id='ln2'/>
+
+ <text x=95 y=355 id='tx1'>h = 0.1</text>
+
+ <g id='r3' >
+ <line x1=180 y1=370 x2=180 y2=390 stroke='blue' />
+ <line x1=320 y1=370 x2=320 y2=390 stroke='blue' />
+ <line x1=180 y1=380 x2=320 y2=380 stroke='blue' />
+ <line x1=220 y1=380 x2=280 y2=380 stroke='white' />
+ <text x=230 y=385 >d = 14</text>
+ </g>
+ 
+ 
+ 
+ 
+ 
+ <ellipse cx=250 cy=350 rx=70 ry=10 style="stroke:gray; fill:#ddd" id='elip'/>
+ <g id='gel'></g>
+</svg></div>
+
+<script>
+var n=-1;
+function top1(){
+n=n-1;if(n<-300){n=-300}
+gel.innerHTML +="<use xlink:href='#elip'  y="+(n)+" />"
+ln1.setAttribute('y1',350+n);
+ln1.setAttribute('y2',350+n);
+tx1.setAttribute('y',355+n);
+tx1.innerHTML="h = " +((n*-1)/10).toFixed(1);
+
+
+hbox.innerHTML = "උස(h)  =  "+ ((n*-1)/10).toFixed(1);
+vbox3.innerHTML = "      = 22/7 &times; 7 &times; 7 &times; "+ ((n*-1)/10).toFixed(1);
+ vbox4.innerHTML = "      = ඝන ඒකක "+(22/7 * 7 * 7 * ((n*-1)/10)).toFixed(2);
+}
+
+
+
+function trang(){
+hed.innerHTML="&pi;r&sup2;h ";
+}
+
+function trang2(){
+hed.innerHTML="සිලින්ඩරයක පරිමාව";
+}
+	
+
+
+</script>
+
+
+
+<script>
+
+</script>
+
+
+  
+
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">සිලින්ඩරයක පරිමාව </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+
+<pre id=''>අරය (r) = 7 (d/2)</pre>
+<pre id='hbox' style=''>උස (h)  = 0.1</pre>
+<pre id='abox1'>පතුලේ වර්ගඵලය  =  &pi;r&sup2;</pre>
+<pre id='abox2' style=''>      = 22/7 &times; 7 &times; 7 </pre>
+<pre id='abox3' style='color:brown'>      = වර්ග ඒකක 154</pre>
+<pre id='vbox1'>පරිමාව = පතුලේ වර්ගඵලය &times; උස</pre>
+<pre id='vbox2'>      = &pi;r&sup2;h</pre>
+<pre id='vbox3'>      = 22/7 &times; 7 &times; 7 &times; 0.1</pre>
+<pre id='vbox4' style='color:brown'>      = ඝන ඒකක 15.4</pre>
+
+</span>
+
+<div style='position:absolute;top:420px'>
+<button onclick='top1()'>සිලින්ඩරයක් සාදන්න</button>
+<br><br>
+<form><input type="submit" value="නැවත"  /></form>
+</div>
+
+</div>
+
+
+
+</body></html>

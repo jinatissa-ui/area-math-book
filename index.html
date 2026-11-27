@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9f7f4">
+  <meta name="description" content="වර්ගඵලය හා පරිමාව පාඩම් සඳහා බටන්, රූප සහ ශබ්ද සහිත ගණිත ක්‍රියාකාරකම් පොත.">
+  <title>වරගඵලය, පරිමාව | ගණිත ක්‍රියාකාරකම්</title>
+  <link rel="stylesheet" href="css/viewer.css">
+  <script src="js/viewer.js" defer></script>
+</head>
+<body>
+  <div class="bg-shape bg-shape-one" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-two" aria-hidden="true"></div>
+  <div class="bg-shape bg-shape-three" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="11" cy="12" r="7" fill="#ef7b67"/>
+          <path d="M25 5L36 23H14L25 5Z" fill="#168c82"/>
+          <rect x="8" y="24" width="12" height="12" rx="2" fill="#ffffff"/>
+          <circle cx="29" cy="30" r="6" stroke="#17324d" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <div class="brand-copy">
+        <p class="eyebrow">6–11 ශ්‍රේණි ගණිතය</p>
+        <h1>වර්ගඵලය, පරිමාව</h1>
+      </div>
+
+      <div class="header-actions">
+        <button class="reset-button" id="resetBtn" type="button" title="අළුත් පොතක්" aria-label="අළුත් පොතක්">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 11a9 9 0 1 1 2.6 6.4"/>
+            <path d="M3 4v7h7"/>
+          </svg>
+        </button>
+
+        <button class="sound-button" id="soundBtn" type="button" aria-pressed="true" title="හඬ නැති කරන්න">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z"/>
+            <path d="M16 9l5 6"/>
+            <path d="M21 9l-5 6"/>
+          </svg>
+          <span class="sound-label-long" id="soundLabel">හඬ ක්‍රියාව</span>
+          <span class="sound-label-short">හඬ</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="book-area">
+      <div class="book-viewport" id="bookViewport" aria-label="ගණිත ක්‍රියාකාරකම් පොත">
+        <div class="book-sizer" id="bookSizer">
+          <div class="book-design" id="bookDesign">
+            <div class="book-backing" aria-hidden="true"></div>
+            <div class="book-paper" aria-hidden="true"></div>
+            <img id="ege" src="images/ege.png" alt="">
+            <div class="pages-host" id="pagesHost"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="control-dock" aria-label="පොතේ බටන්">
+      <div class="page-progress">
+        <div class="page-count"><strong id="pageNumber">1</strong> / 30</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="control-button" id="firstBtn" data-nav="first" type="button" title="මුලට" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 5v14"/>
+            <path d="M14 6l-7 6 7 6V6Z"/>
+          </svg>
+          <span>මුලට</span>
+        </button>
+
+        <button class="control-button" id="backBtn" data-nav="back" type="button" title="ආපසු" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7"/>
+          </svg>
+          <span>ආපසු</span>
+        </button>
+
+        <button class="control-button primary" id="nextBtn" data-nav="next" type="button" title="ඉදිරියට">
+          <span>ඉදිරියට</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="zoom-button" id="zoomBtn" type="button" title="පිටුව විශාල කරන්න" hidden>
+        <img src="images/zoom.png" alt="">
+        <span>විශාල කරන්න</span>
+      </button>
+    </footer>
+  </div>
+
+  <span id="snd" aria-hidden="true"></span>
+
+  <dialog class="zoom-dialog" id="zoomDialog" aria-labelledby="zoomTitle">
+    <div class="zoom-header">
+      <div>
+        <p>පිටුව විශාල කර බලන්න</p>
+        <h2 id="zoomTitle">පිටුව විශාල කරන්න</h2>
+      </div>
+      <button class="zoom-close" id="closeZoom" type="button" title="වසන්න" aria-label="වසන්න">×</button>
+    </div>
+    <div class="zoom-viewport" id="zoomViewport">
+      <div class="zoom-sizer" id="zoomSizer">
+        <div class="zoom-canvas" id="zoomCanvas">
+          <iframe id="zoomFrame" title="විශාල කළ පිටුව"></iframe>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

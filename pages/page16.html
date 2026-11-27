@@ -1,0 +1,578 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+.wrap {
+                margin-top: 206px; 
+				margin-left: 73px; 
+                perspective: 1000px;
+                perspective-origin: 50% 50%;
+                background: pink;
+               
+                
+               
+            }
+ @/keyframes bganim {
+                from {
+                    background-position: 0px;
+                }
+
+                to {
+                    background-position: 80px;
+                }
+            }
+           
+
+            .cube {
+                margin: auto;
+                position: relative;
+                
+                transform-style: preserve-3d;
+            }
+
+                .cube div {
+                    position: absolute;
+                    //padding: 10px;
+                    box-sizing: border-box;
+                    height: 100%;
+                   width: 100%;
+                    opacity: 0.9;
+                    //background-color: #000;
+                    border: solid 1px #000;
+                    color: #000;
+                    font: 10px arial;
+                    transition: transform 0.8s ease-in;
+                }
+
+            .front {
+                transform: translateZ(40px);
+            }
+
+            .back {
+                transform: translateZ(-100px) rotateY(180deg);
+            }
+
+            .right {
+                transform: rotateY(-270deg) translateX(100px);
+                transform-origin: top right;
+            }
+
+            .left {
+                transform: rotateY(270deg) translateX(-100px);
+                transform-origin: center left;
+            }
+
+            .top {
+                transform: rotateX(-270deg) translateY(-100px);
+                transform-origin: top center;
+            }
+
+            .bottom {
+                transform: rotateX(270deg) translateY(100px);
+                transform-origin: bottom center;
+            }
+
+            @keyframes rotate {
+                from {
+                    transform: rotateX(0deg) rotateY(0deg);
+                }
+
+                to {
+                    transform: rotateX(360deg) rotateY(360deg);
+                }
+            }
+
+          
+            .wrap:hover .front {
+                transform: translateZ(200px);
+            }
+
+            .wrap:hover .back {
+                transform: translateZ(-200px) rotateY(180deg);
+            }
+
+            .wrap:hover .right {
+                transform: rotateY(-270deg) translateZ(100px) translateX(100px);
+            }
+
+            .wrap:hover .left {
+                transform: rotateY(270deg) translateZ(100px) translateX(-100px);
+            }
+
+            .wrap:hover .top {
+                transform: rotateX(-270deg) translateZ(100px) translateY(-100px);
+            }
+
+            .wrap:hover .bottom {
+                transform: rotateX(270deg) translateZ(100px) translateY(100px);
+            }
+
+
+
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+<g id='msg' style='display:none'>
+<line x1=260 y1=450 x2=260 y2=480 stroke='blue' id='lin1' />
+<line x1=460 y1=450 x2=460 y2=480 stroke='blue' id='lin2'/>
+<text x=355 y= 465 id='txt1'  ></text>
+
+<line x1=250 y1=440 x2=220 y2=440 stroke='blue' id='lin3'/>
+<line x1=250 y1=340 x2=220 y2=340 stroke='blue' id='lin4'/>
+<text x=225 y= 395 id='txt2' ></text>
+</g>
+
+</svg></div>
+
+<script>
+
+
+function trang(){
+hed.innerHTML="";
+}
+
+function trang2(){
+hed.innerHTML="ඝනකාභයක පෘෂ්ඨ   වර්ගඵලය";
+}
+
+var m=0;
+function cube1(){m=1;n=0;
+start.style.display='none';
+pic1.style.display='block';
+pic2.style.display='none';
+hed.innerHTML="ඝනකයක පෘෂ්ඨ   වර්ගඵලය";
+msg.style.display='none';
+	abox1.innerHTML="පෘෂ්ඨ 6 කි.";
+	abox2.innerHTML="";
+	bbox1.innerHTML="";bbox2.innerHTML="";
+	cbox1.innerHTML="";cbox2.innerHTML="";
+	box1.innerHTML="";box2.innerHTML="";
+	box3.innerHTML="";
+}
+function cube2(){m=2;n=0;
+start.style.display='none';
+pic2.style.display='block';
+pic1.style.display='none';
+hed.innerHTML="ඝනකාභයක පෘෂ්ඨ   වර්ගඵලය";
+msg.style.display='none';
+abox1.innerHTML="පෘෂ්ඨ 6 කි.";
+	abox2.innerHTML="";
+	bbox1.innerHTML="";bbox2.innerHTML="";
+	cbox1.innerHTML="";cbox2.innerHTML="";
+	box1.innerHTML="";box2.innerHTML="";
+	box3.innerHTML="";
+}
+
+//-------------
+function rot(){
+if(m==1){
+fro1.style.transform= 'translateZ(0px)';
+boxx.style.animation= 'rotate 20s infinite linear';
+
+}
+if(m==2){
+//fro.style.transform= 'translateZ(40px)';
+box.style.animation= 'rotate 20s infinite linear';
+
+}
+}
+	function stop(){
+	box.style.animation= '';
+	boxx.style.animation= '';
+	}
+	var n=0;
+	function turn(){
+	box.style.animation= '';
+	boxx.style.animation= '';
+	
+	n++;if(n>7){n=1}
+	if(n==1 && m==2){
+	msg.style.display='block';
+	fro.style.transform= 'translateX(-300px)';
+	fro.style.transform= 'translateY(200px)';
+	fro.style.width='200px';
+	fro.style.height='100px';
+	
+	txt1.innerHTML=10;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',460);
+	lin2.setAttribute('x2',460);
+	lin4.setAttribute('y1',340);
+	lin4.setAttribute('y2',340);
+	abox1.innerHTML="ඉදිරිපස =  (10 &times; 5)";
+	abox2.innerHTML="";
+	bbox1.innerHTML="";bbox2.innerHTML="";
+	cbox1.innerHTML="";cbox2.innerHTML="";
+	box1.innerHTML="";box2.innerHTML="";
+	box3.innerHTML="";
+	}
+	if(n==2 && m==2){
+	fro.style.transform= 'translateZ(40px)';
+	bac.style.transform= 'translateX(-300px)';
+	bac.style.transform= 'translateY(200px)';
+	bac.style.width='200px';
+	bac.style.height='100px';
+	txt1.innerHTML=10;
+	txt2.innerHTML=5;
+	abox1.innerHTML="ඉදිරිපස හා පසුපස  =  (10 &times; 5) &times; 2";
+	abox2.innerHTML="              = වර්ග ඒකක 100";
+	}
+	if(n==3 && m==2){
+	bac.style.transform= 'translateZ(-100px) rotateY(180deg)';
+	rig.style.transform= 'translateX(-200px)';
+	rig.style.transform= 'translateY(200px)';
+	rig.style.width='140px';
+	rig.style.height='100px';
+	txt1.innerHTML=7;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',320);
+	lin1.setAttribute('x2',320);
+	bbox1.innerHTML="දකුණුපස =  (7 &times; 5)";
+	bbox2.innerHTML="";
+	}
+		if(n==4 && m==2){
+	rig.style.transform= 'rotateY(-270deg) translateX(100px)';
+	lef.style.transform= 'translateX(-200px)';
+	lef.style.transform= 'translateY(200px)';
+	lef.style.width='140px';
+	lef.style.height='100px';
+	txt1.innerHTML=7;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',400);
+	lin2.setAttribute('x2',400);
+	bbox1.innerHTML="දකුණුපස හා වම්පස =  (7 &times; 5) &times; 2";
+	bbox2.innerHTML="              = වර්ග ඒකක 70";
+	}
+	if(n==5 && m==2){
+	lef.style.transform= 'rotateY(270deg) translateX(-100px)';
+	tops.style.transform= 'translateX(-200px)';
+	tops.style.transform= 'translateY(160px)';
+	tops.style.width='200px';
+	tops.style.height='140px';
+	txt1.innerHTML=10;
+	txt2.innerHTML=7;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',460);
+	lin2.setAttribute('x2',460);
+	lin4.setAttribute('y1',300);
+	lin4.setAttribute('y2',300);
+	cbox1.innerHTML="මුදුන    =  (10 &times; 7)";
+	cbox2.innerHTML="";
+	}
+	if(n==6 && m==2){
+	tops.style.transform= 'rotateX(-270deg) translateY(-100px';
+	
+	bot.style.transform= 'translateX(-200px)';
+	bot.style.transform= 'translateY(200px)';
+	bot.style.width='200px';
+	bot.style.height='140px';
+	txt1.innerHTML=10;
+	txt2.innerHTML=7;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',460);
+	lin2.setAttribute('x2',460);
+	lin4.setAttribute('y1',300);
+	lin4.setAttribute('y2',300);
+	cbox1.innerHTML="මුදුන  හා පතුළ   =  (10 &times; 7) &times; 2";
+	cbox2.innerHTML="              = වර්ග ඒකක 140";
+	}
+	if(n==7 && m==2){
+	msg.style.display='none';
+	bot.style.transform= 'rotateX(270deg) translateY(100px)';
+	
+	box1.innerHTML="පෘෂ්ඨ වර්ගඵලය   =  100 + 70 + 140";
+	box2.innerHTML="              = වර්ග ඒකක 310";
+	box3.innerHTML="                ============";
+	}
+	
+	if(n==1 && m==1){
+	fro1.style.transform= 'translateX(-300px)';
+	fro1.style.transform= 'translateY(200px)';
+	fro1.style.width='100px';
+	fro1.style.height='100px';
+	msg.style.display='block';
+	txt1.setAttribute('x',300);
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	lin2.setAttribute('x1',360);
+	lin2.setAttribute('x2',360);
+	lin4.setAttribute('y1',340);
+	lin4.setAttribute('y2',340);
+	abox1.innerHTML="ඉදිරිපස =  (5 &times; 5)";
+	abox2.innerHTML="";
+	bbox1.innerHTML="";bbox2.innerHTML="";
+	cbox1.innerHTML="";cbox2.innerHTML="";
+	box1.innerHTML="";box2.innerHTML="";
+	box3.innerHTML="";
+	}
+	if(n==2 && m==1){
+	fro1.style.transform= 'translateZ(40px)';
+	bac1.style.transform= 'translateX(-300px)';
+	bac1.style.transform= 'translateY(200px)';
+	bac1.style.width='100px';
+	bac1.style.height='100px';
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	abox1.innerHTML="ඉදිරිපස හා පසුපස  =  (5 &times; 5) &times; 2";
+	abox2.innerHTML="              = වර්ග ඒකක 50";
+	}
+	if(n==3 && m==1){
+	bac1.style.transform= 'translateZ(-100px) rotateY(180deg)';
+	rig1.style.transform= 'translateX(-200px)';
+	rig1.style.transform= 'translateY(200px)';
+	rig1.style.width='100px';
+	rig1.style.height='100px';
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	bbox1.innerHTML="දකුණුපස =  (5 &times; 5)";
+	bbox2.innerHTML="";
+	}
+	
+	if(n==4 && m==1){
+	rig1.style.transform= 'rotateY(-270deg) translateX(100px)';
+	lef1.style.transform= 'translateX(-200px)';
+	lef1.style.transform= 'translateY(200px)';
+	lef1.style.width='100px';
+	lef1.style.height='100px';
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',360);
+	lin2.setAttribute('x2',360);
+	bbox1.innerHTML="දකුණුපස හා වම්පස =  (5 &times; 5) &times; 2";
+	bbox2.innerHTML="              = වර්ග ඒකක 50";
+	}
+	if(n==5 && m==1){
+	lef1.style.transform= 'rotateY(270deg) translateX(-100px)';
+	tops1.style.transform= 'translateX(-200px)';
+	tops1.style.transform= 'translateY(200px)';
+	tops1.style.width='100px';
+	tops1.style.height='100px';
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',360);
+	lin2.setAttribute('x2',360);
+	lin4.setAttribute('y1',340);
+	lin4.setAttribute('y2',340);
+	cbox1.innerHTML="මුදුන    =  (5 &times; 5)";
+	cbox2.innerHTML="";
+	}
+	if(n==6 && m==1){
+	tops1.style.transform= 'rotateX(-270deg) translateY(-100px';
+	
+	bot1.style.transform= 'translateX(-200px)';
+	bot1.style.transform= 'translateY(200px)';
+	bot1.style.width='100px';
+	bot1.style.height='100px';
+	txt1.innerHTML=5;
+	txt2.innerHTML=5;
+	lin1.setAttribute('x1',260);
+	lin1.setAttribute('x2',260);
+	lin2.setAttribute('x1',360);
+	lin2.setAttribute('x2',360);
+	lin4.setAttribute('y1',340);
+	lin4.setAttribute('y2',340);
+	cbox1.innerHTML="මුදුන  හා පතුළ   =  (5 &times; 5) &times; 2";
+	cbox2.innerHTML="              = වර්ග ඒකක 50";
+	}
+	if(n==7 && m==1){
+	msg.style.display='none';
+	bot1.style.transform= 'rotateX(270deg) translateY(100px)';
+	
+	box1.innerHTML="පෘෂ්ඨ වර්ගඵලය   =  50 + 50 + 50";
+	box2.innerHTML=" (25&times;6)       = වර්ග ඒකක 150";
+	box3.innerHTML="                ============";
+	}
+	}
+	
+ 
+
+
+
+</script>
+
+
+
+<script>
+
+</script>
+
+        <div class="wrap" style='position:relative;left:200px;height:0px;width:0px; display:none' id='pic2' >
+	
+            <div class="cube" id='box'>
+                <div class="front" id='fro' style="background-color:#fcc;width:200px;height:100px;top:0px;left:0px">
+				<br>
+				<center>
+                    <h1>ඉදිරිපස</h1>
+                 </center>   
+                </div>
+                <div class="back"  id='bac' style="background-color:#fcc;;width:200px;height:100px">
+                <br>
+				<center>
+				<h1>පසුපස</h1>
+                 </center>    
+                </div>
+                <div class="top"  id='tops' style="background-color:#cfc;width:200px;height:140px">
+                <br><br><br>
+				<center>
+				<h1>මුදුන</h1>
+                 </center>    
+                </div>
+                <div class="bottom" id='bot' style="background-color:#cfc;width:200px;height:140px;top:-40px;left:0px">
+                <br><br><br>
+				<center>
+				<h1>පතුළ</h1>
+                 </center>    
+                </div>
+                <div class="left" id='lef' style="background-color:#ccf;width:140px;height:100px;">
+                 <br>
+				<center>   
+					<h1>වම්පස</h1>
+                  </center>  
+                </div>
+                <div class="right" id='rig' style="background-color:#ccf;width:140px;height:100px;top:0px;left:60px">
+                 <br>
+				<center>  
+				   <h1>දකුණුපස</h1>
+				   </center> 
+                  </div>  
+                
+            </div>
+        </div>
+
+        
+
+	 <div class="wrap" style='position:relative;left:200px;height:0px;width:0px; display:none' id='pic1' >
+	
+            <div class="cube" id='boxx'>
+                <div class="front" id='fro1' style="background-color:#fcc;width:100px;height:100px;top:0px;left:0px">
+				<br>
+				<center>
+                    <h1>ඉදිරිපස</h1>
+                 </center>   
+                </div>
+                <div class="back"  id='bac1' style="background-color:#fcc;;width:100px;height:100px">
+                <br>
+				<center>
+				<h1>පසුපස</h1>
+                 </center>    
+                </div>
+                <div class="top"  id='tops1' style="background-color:#cfc;width:100px;height:100px">
+                <br><br><br>
+				<center>
+				<h1>මුදුන</h1>
+                 </center>    
+                </div>
+                <div class="bottom" id='bot1' style="background-color:#cfc;width:100px;height:100px;top:0px;left:0px">
+                <br><br><br>
+				<center>
+				<h1>පතුළ</h1>
+                 </center>    
+                </div>
+                <div class="left" id='lef1' style="background-color:#ccf;width:100px;height:100px;">
+                 <br>
+				<center>   
+					<h1>වම්පස</h1>
+                  </center>  
+                </div>
+                <div class="right" id='rig1' style="background-color:#ccf;width:100px;height:100px;top:0px;left:0px">
+                 <br>
+				<center>  
+				   <h1>දකුණුපස</h1>
+				   </center> 
+                  </div>  
+                
+            </div>
+        </div>
+
+        	
+		
+		
+		
+		
+		
+		
+
+
+
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ඝනකාභයක පෘෂ්ඨ   වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<pre id='abox1'></pre>
+<pre id='abox2'> </pre>
+<pre id='bbox1'></pre>
+<pre id='bbox2'> </pre>
+<pre id='cbox1'></pre>
+<pre id='cbox2'> </pre>
+<pre id='box1'></pre>
+<pre id='box2'></pre>
+
+</span>
+<pre id='box3' style='position:absolute;top:300px'>       </pre>
+<div style='position:absolute;top:350px'>
+
+<button onclick='cube1()' >ඝනකය</button>
+<button onclick='cube2()' >ඝනකාභය</button><br><br>
+<button onclick='rot()' >කරකවන්න</button>
+<button onclick='stop()' >නතර කරන්න</button>
+<button onclick='turn()' >පෘෂ්ඨ වර්ගඵලය</button><br><br>
+<form><input type="submit" value="නැවත"  /></form>
+</div>
+
+</div>
+
+<h1 style='position:absolute;top:380px;left:30px' id='start'>ඝනකයක් හෝ ඝනකාභයක් ලබාගන්න.</h1>
+
+</body></html>

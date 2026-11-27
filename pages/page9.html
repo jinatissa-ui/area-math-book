@@ -1,0 +1,444 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+</style></head><body bgcolor='#efefef'>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+
+<path d="M380 20 390 30 Q395 6 400 02 L400 02" stroke='red' fill='none' style='stroke-width:2;display:none' id="cre"/>
+<path d="M380 05 400 30 M380 30 L400 05" stroke='red' fill='none' style='stroke-width:2;display:none' id="wro"/>
+
+<text x=200 y=20 id="tans"></text>
+
+<text x=425 y=360 id="tx">h = 5</text>
+<line x1=475 y1=340 x2=485 y2=340 stroke='blue' id="lin2" />
+<line x1=480 y1=440 x2=480 y2=340 stroke='blue' id="lin" />
+<line x1=475 y1=440 x2=485 y2=440 stroke='blue'  />
+
+<text x=150 y=478 id="tx2">6</text>
+<text x=260 y=478 id="tx3">4</text>
+<line x1=100 y1=460 x2=100 y2=470 stroke='blue' id="ln" />
+<line x1=220 y1=460 x2=220 y2=470 stroke='blue' id="ln2" />
+<line x1=300 y1=460 x2=300 y2=470 stroke='blue' id="ln3" />
+<text x=160 y=328 id="tx4">4</text>
+<line x1=120 y1=320 x2=120 y2=330 stroke='blue' id="ln4" />
+<line x1=200 y1=320 x2=200 y2=330 stroke='blue' id="ln5" />
+
+<path d="M100,440 300,440 320,340 120,340 100,440" style='stroke:gray;fill:#eeeeee;fill-opacity: 0.8; ' id='pth2'/>
+
+<g id='pth3'>
+<circle cx=100 cy=440 r=3 id='cir' fill='gray'/>
+
+<circle cx=300 cy=440 r=3 id='cir2' fill='gray' />
+
+<circle cx=320 cy=340 r=3 id='cir3' fill='gray' />
+
+<circle cx=120 cy=340 r=3 id='cir4' fill='gray' />
+</g>
+
+<path d="M100,440 220,440 200,340 120,340 100,440" style='stroke:red;fill:yellow;fill-opacity: 0.3; 'id='pth'/>
+
+
+
+
+
+
+
+
+
+<circle cx=100 cy=440 r=3 id='circ' onmousedown='down()' onmouseup='up()' />
+
+
+
+<circle cx=120 cy=340 r=3 id='circ4' onmousedown='down4()' onmouseup='up4()' />
+
+<circle cx=220 cy=440 r=3 id='circ2' onmousedown='down2()' onmouseup='up2()' style='cursor:pointer' fill='red'/>
+
+<circle cx=200 cy=340 r=3 id='circ3' onmousedown='down3()' onmouseup='up3()' style='cursor:pointer' fill='red'/>
+
+
+
+
+
+<script>
+var p="";var q=""; var r="";var s="";
+function ups2(){p=0;q=0;r=0;s=0;  }
+
+
+
+function down2(){q=1; }
+function up2(){q=0;   }
+
+function down3(){r=1;  }
+function up3(){r=0;   }
+
+
+
+var a1x=100; var a1y=440;var b1x=220; var b1y=440;
+var c1x=200; var c1y=340;
+var d1x=120; var d1y=340;
+
+var a1x2=100; var a1y2=440;var b1x2=300; var b1y2=440;
+var c1x2=320; var c1y2=340;
+var d1x2=120; var d1y2=340;
+
+
+
+var b=4;
+var h=5; var a=6; var area=30;
+function test(event){
+
+if(q==1){
+b1x=(event.clientX-20);
+blx2=b1x+(c1x-d1x);
+clx2=c1x+(b1x-a1x);
+if(b1x>460){b1x=460;}
+if(b1x<100){b1x=100;}
+
+circ2.setAttribute('cx',b1x);
+//circ3.setAttribute('cx',c1x);
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+b1x +","+ b1y +" "+c1x+","+c1y+" "+d1x+","+d1y+" "+a1x+","+a1y+" ");
+
+//----------
+
+
+
+cir3.setAttribute('cx',clx2);
+cir2.setAttribute('cx',blx2);
+
+pth2.setAttribute('d',"M"+a1x+","+a1y+"  "+(blx2) +","+ b1y2 +" "+(c1x+(b1x-a1x))+","+c1y+" "+d1x+","+d1y+" "+a1x+","+a1y+" ");
+
+//-------------
+
+
+
+a=eval(((b1x-a1x)/20).toFixed(1));
+b=eval(((c1x-d1x)/20).toFixed(1));
+
+tx2.innerHTML=""+a;
+tx3.innerHTML=""+b;
+ln2.setAttribute("x1",b1x);
+ln2.setAttribute("x2",b1x);
+tx2.setAttribute("x",(b1x+a1x)/2);
+
+ln3.setAttribute("x1",blx2);
+ln3.setAttribute("x2",blx2);
+tx3.setAttribute("x",blx2-(c1x-d1x)/2);
+
+
+
+abox.innerHTML="සමාන්තර පාද 1	= ඒකක  "+a;
+bbox.innerHTML="සමාන්තර පාද 2     = ඒකක  "+b;
+hbox.innerHTML="උස	 = ඒකක "+h;
+a0box.innerHTML="වර්ගඵලය	 = &frac12; &times; ("+a+" + "+b+")&times; "+h;
+areabox.innerHTML="වර්ගඵලය 	 = වර්ග ඒකක "+((a+b)*h/2).toFixed(1);
+
+}else{
+circ2.setAttribute('cx',b1x);
+circ3.setAttribute('cx',c1x);
+
+}
+
+if(r==1){
+c1x=(event.clientX-20);
+c1y=event.clientY-65;
+blx2=b1x+(c1x-d1x);
+clx2=c1x+(b1x-a1x);
+if(c1x>460){c1x=460;clx2=blx;blx2=blx+b}
+if(c1x<140){c1x=140;clx2=blx;}
+if(c1y>420){c1y=420;dly=420 ;cly2=420;dly2=420}
+if(c1y<20){c1y=20;dly=20 ;cly2=20;}
+//d1x=c1x-(b1x-a1x);
+d1y=c1y;
+//----------
+
+
+cir2.setAttribute('cx',blx2);
+cir4.setAttribute('cy',c1y);
+
+cir3.setAttribute('cx',clx2);
+cir3.setAttribute('cy',c1y);
+
+
+
+pth2.setAttribute('d',"M"+a1x2+","+a1y+"  "+blx2+","+b1y+" "+clx2+","+c1y+" "+d1x2+","+d1y+" "+a1x2+","+a1y+" ");
+
+//-------------
+
+
+
+//clx2=clx+(b1x-a1x);
+//cir3.setAttribute('cx',clx2);
+
+
+
+//circ2.setAttribute('cx',c1x);
+circ3.setAttribute('cx',c1x);
+circ3.setAttribute('cy',c1y);
+circ4.setAttribute('cy',c1y);
+
+
+
+pth.setAttribute('d',"M"+a1x+","+a1y+"  "+b1x +","+ b1y+" "+c1x+","+c1y+" "+d1x+","+c1y+" "+a1x+","+a1y+" ");
+var numx =circ3.getAttribute('cx');
+var numy =circ3.getAttribute('cy');
+
+var numx1 =circ4.getAttribute('cx');
+var numy1 =circ4.getAttribute('cy');
+
+
+a=eval(((b1x-a1x)/20).toFixed(1));
+b=eval(((c1x-d1x)/20).toFixed(1));
+
+
+tx2.innerHTML=""+a;
+
+
+tx3.innerHTML=""+b;
+
+ln3.setAttribute("x1",blx2);
+ln3.setAttribute("x2",blx2);
+tx3.setAttribute("x",blx2-(c1x-d1x)/2);
+
+ln5.setAttribute("x1",numx);
+ln5.setAttribute("x2",numx);
+
+ln5.setAttribute("y1",numy-10);
+ln5.setAttribute("y2",numy-20);
+ln4.setAttribute("y1",numy-10);
+ln4.setAttribute("y2",numy-20);
+tx4.setAttribute("x",120+(numx-120)/2);
+tx4.setAttribute("y",numy1-10);
+tx4.innerHTML=b;
+ln2.setAttribute("x1",b1x);
+ln2.setAttribute("x2",b1x);
+tx2.setAttribute("x",(b1x+a1x)/2);
+lin.setAttribute('y2',c1y);
+lin2.setAttribute('y1',c1y);
+lin2.setAttribute('y2',c1y);
+tx.setAttribute("y",c1y);
+h=((440-c1y)/20).toFixed(1);
+tx.innerHTML="h = "+ h;
+abox.innerHTML="සමාන්තර පාද 1	= ඒකක  "+a;
+bbox.innerHTML="සමාන්තර පාද 2     = ඒකක  "+b;
+hbox.innerHTML="උස	 = ඒකක "+h;
+a0box.innerHTML="වර්ගඵලය	 = &frac12; &times; ("+a+" + "+b+")&times; "+h;
+areabox.innerHTML="වර්ගඵලය 	 = වර්ග ඒකක "+((a+b)*h/2).toFixed(1);
+
+}else{
+
+//circ3.setAttribute('cx',c1x);
+//circ3.setAttribute('cy',c1y);
+//circ4.setAttribute('cy',d1y);
+//circ4.setAttribute('cx',d1x);
+}
+
+
+
+
+}
+
+function trang(){
+hed.innerHTML=" &frac12; &times; සමාන්තර පාද දෙකේ එකතුව &times;උස"
+
+}
+
+function trang2(){
+
+hed.innerHTML="ත්‍රපීසියමක වර්ගඵලය";
+}
+
+
+var c=0;
+var num=0;var dnum=""; var darea="";var darea2="";  var dheight="";var duanswer=""; var danswer="";
+function ex(){
+pth2.style.display='none';
+pth3.style.display='none';
+ln3.style.display='none';
+tx3.style.display='none';
+num++;if(num>10)
+{num=0;btn1.disabled='disabled';}
+exs.style.display='block';
+act.style.display='none';
+btn1.disabled="disabled";
+btn2.disabled=false;
+cre.style.display="none";
+wro.style.display="none";
+tans.style.display="none";
+layer1.setAttribute("style","display:none");
+circ.setAttribute("style","display:none");
+circ2.setAttribute("style","display:none");
+circ3.setAttribute("style","display:none");
+circ4.setAttribute("style","display:none");
+
+var na1x=(1+Math.floor(Math.random() * 7))*20;
+var nb1x=(10+Math.floor(Math.random() * 10))*20;
+var nc1x=(10+Math.floor(Math.random() * 10))*20;
+var nc1y=(1+Math.floor(Math.random() * 19))*20;
+
+
+
+
+pth.setAttribute('d',"M"+na1x+","+440+"  "+nb1x +","+ 440 +" "+(nc1x)+","+nc1y+" "+(na1x+40)+","+nc1y+" "+na1x+","+440+" ");
+
+ln5.setAttribute('y1',nc1y-10);
+ln5.setAttribute('y2',nc1y-20);
+ln5.setAttribute('x1',nc1x);
+ln5.setAttribute('x2',nc1x);
+
+ln4.setAttribute('y1',nc1y-10);
+ln4.setAttribute('y2',nc1y-20);
+ln4.setAttribute('x1',na1x+40);
+ln4.setAttribute('x2',na1x+40);
+
+c=eval(((nc1x-(na1x+40))/20).toFixed(1));
+tx4.innerHTML=c;
+var nn1=ln5.getAttribute('x1');
+var nn2=ln4.getAttribute('x1');
+var nn3=ln5.getAttribute('x1')-(nn1-nn2)/2;
+
+tx4.setAttribute('x',nn3);
+tx4.setAttribute('y',ln4.getAttribute('y1'));
+
+lin.setAttribute('y2',nc1y);
+lin2.setAttribute('y1',nc1y);
+lin2.setAttribute('y2',nc1y);
+tx.setAttribute("y",nc1y);
+h=((440-nc1y)/20).toFixed(1);
+tx.innerHTML="h = "+ h;
+a=eval(((nb1x-na1x)/20).toFixed(1));
+tx2.innerHTML=""+a;
+ln.setAttribute("x1",na1x);
+ln.setAttribute("x2",na1x);
+ln2.setAttribute("x1",nb1x);
+ln2.setAttribute("x2",nb1x);
+tx2.setAttribute("x",(nb1x+na1x)/2);
+//------------------table---
+
+dnum=eval("dn"+num);
+darea=eval("da"+num);
+darea2=eval("daa"+num);
+dheight=eval("dh"+num);
+duanswer=eval("duans"+num);
+danswer=eval("dans"+num);
+dnum.innerHTML=num;
+darea.innerHTML=a;
+dheight.innerHTML=h;
+darea2.innerHTML=c;
+}
+var mark=0;
+function answ(){
+btn2.disabled="disabled";
+btn1.disabled=false;
+var ans=prompt("පාද 1  =  "+ a +"\n"+" පාද 2  =  "+ c +"\n"+ "උස = "+ h+"\n"+ "වර්ගඵලය වර්ගඒකක","?");
+duanswer.innerHTML=ans;
+danswer.innerHTML=((a+c)*h/2).toFixed(1);
+tans.style.display="block";
+tans.innerHTML= "වර්ගඵලය වර්ගඒකක "+ans;
+	if(eval(ans)==eval(((a+c)*h/2).toFixed(1)))	{duanswer.bgColor="yellow";danswer.bgColor="yellow";	
+cre.style.display="block";mark++;
+if(num>9){
+marks.innerHTML=((mark)*10) +"%";
+pth.style.display="none";
+btn1.disabled='disabled';btn2.disabled="disabled";
+	}
+}else 	{
+if(num>9){
+marks.innerHTML=((mark)*10) +"%";
+
+btn1.disabled='disabled';btn2.disabled="disabled";
+	}
+
+duanswer.bgColor="red";danswer.bgColor="yellow";
+wro.style.display="block";
+};
+
+}
+</script>
+
+
+
+</svg>
+</div>
+<script>
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ත්‍රපීසියමක වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<pre id='abox'>සමාන්තර පාද 1 	= ඒකක 6</pre>
+<pre id='bbox'>සමාන්තර පාද 2 	= ඒකක 4</pre>
+<pre id='hbox'>උස	= ඒකක 5</pre>
+<pre id='a0box'>වර්ගඵලය	= &frac12; &times;(6 + 4) &times; 5  </pre>
+<pre id='areabox' style='color:brown'>වර්ගඵලය	= වර්ග ඒකක 25</pre>
+</span>
+<button onclick="ex()" id="btn1"  style=''>අභ්‍යාස</button>
+<button onclick="answ()" id="btn2" disabled='disabled' style=''>පිළිතුර</button>
+
+<span id="exs" style="display:none">
+<div style="width:70px;height:70px;border:solid thin;color:red;border-radius:35px;text-align:center;margin-left:75%;"> <br><font id='marks' size=5 color='red'></font></div>
+<pre id="tab" >
+<table border='1px' style='font-size:18px;border-collapse:collapse' >
+<tr><th  rowspan=2> අංක </th><th colspan=2> පාද </th><th rowspan=2> උස</th><th rowspan=2> ඔබේ <br>පිළිතුර</th><th rowspan=2> නිවැරදි<br> පිළිතුර</th></tr>
+<tr><th> 1</th><th>2</th></tr>
+<tr><th id="dn1"></th><th id="da1"></th><th id="daa1"></th><th id="dh1"></th><th id="duans1"></th><th id="dans1"></th></tr>
+<tr><th id="dn2"></th><th id="da2"></th><th id="daa2"></th><th id="dh2"></th><th id="duans2"></th><th id="dans2"></th></tr>
+<tr><th id="dn3"></th><th id="da3"></th><th id="daa3"></th><th id="dh3"></th><th id="duans3"></th><th id="dans3"></th></tr>
+<tr><th id="dn4"></th><th id="da4"></th><th id="daa4"></th><th id="dh4"></th><th id="duans4"></th><th id="dans4"></th></tr>
+<tr><th id="dn5"></th><th id="da5"></th><th id="daa5"></th><th id="dh5"></th><th id="duans5"></th><th id="dans5"></th></tr>
+<tr><th id="dn6"></th><th id="da6"></th><th id="daa6"></th><th id="dh6"></th><th id="duans6"></th><th id="dans6"></th></tr>
+<tr><th id="dn7"></th><th id="da7"></th><th id="daa7"></th><th id="dh7"></th><th id="duans7"></th><th id="dans7"></th></tr>
+<tr><th id="dn8"></th><th id="da8"></th><th id="daa8"></th><th id="dh8"></th><th id="duans8"></th><th id="dans8"></th></tr>
+<tr><th id="dn9"></th><th id="da9"></th><th id="daa9"></th><th id="dh9"></th><th id="duans9"></th><th id="dans9"></th></tr>
+<tr><th id="dn10"></th><th id="da10"></th><th id="daa10"></th><th id="dh10"></th><th id="duans10"></th><th id="dans10"></th></tr>
+
+</table>
+</pre></span>
+
+<form style='position:absolute;top:450px;left:10px'><input type="submit" value="නැවත"  style=''/></form>
+</div>
+
+
+
+</body></html>

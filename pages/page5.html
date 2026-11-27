@@ -1,0 +1,279 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	'  >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+
+
+
+
+
+
+<text x=460 y=80 id="tx">4</text>
+<line x1=475 y1=40 x2=485 y2=40 stroke='blue'  />
+<line x1=480 y1=120 x2=480 y2=40 stroke='blue' id="lin" />
+<line x1=475 y1=120 x2=485 y2=120 stroke='blue' id="lin2" />
+
+<text x=60 y=20 id="tx2">5</text>
+
+<line x1=20 y1=20 x2=20 y2=30 stroke='blue' id="ln" />
+<line x1=120 y1=20 x2=120 y2=30 stroke='blue' id="ln2" />
+
+
+
+<g id='gg'></g>
+
+
+<rect x=20 y=40 width=100 height=80 stroke='blue' fill='none' id='myrect' />
+</script>
+</svg>
+</div>
+
+
+
+<script>
+var h=''; var a=5;
+var s="<tr><th>දිග</th><th>පළල</th><th>වර්ගඵලය</th></tr><tr id='tttt0'><th id='tt0'>"+a+"</th><th>"+1+"</th><th id='ttt0'>"+a+"</th></tr>";
+
+
+var nn=100; var mm=80;
+function rig(){
+nn+=20;if(nn>440)nn=440;
+myrect.setAttribute('width',nn);
+
+a=eval((nn/20));
+tx2.innerHTML=""+a;
+ln2.setAttribute("x1",nn+20);
+ln2.setAttribute("x2",nn+20);
+tx2.setAttribute("x",(nn+20)/2);
+//lin.setAttribute('y2',mm);
+//lin.setAttribute('y1',mm);
+//lin.setAttribute('y2',mm);
+tx.setAttribute("y",mm);
+h=mm/20;
+tx.innerHTML=h;
+
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක වර්ගඵලය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක වර්ගඵලය";}
+
+s="<tr><th>දිග</th><th>පළල</th><th>වර්ගඵලය</th></tr><tr id='tttt0'><th id='tt0'>"+a+"</th><th>"+1+"</th><th id='ttt0'>"+a+"</th></tr>";
+
+abox.innerHTML="දිග     = ඒකක "+a;
+bbox.innerHTML="පළල    = ඒකක "+h;
+areabox1.innerHTML="වර්ගඵලය = "+a+" &times; "+h;
+areabox2.innerHTML="වර්ගඵලය = වර්ග ඒකක "+a*h;
+}
+
+
+function lef(){
+nn-=20;if(nn<20)nn=20;
+myrect.setAttribute('width',nn);
+
+a=eval((nn/20));
+tx2.innerHTML=""+a;
+ln2.setAttribute("x1",nn+20);
+ln2.setAttribute("x2",nn+20);
+tx2.setAttribute("x",(nn+20)/2);
+//lin.setAttribute('y2',mm);
+//lin2.setAttribute('y1',mm);
+//lin2.setAttribute('y2',mm);
+tx.setAttribute("y",mm);
+h=mm/20;
+tx.innerHTML=h;
+
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක වර්ගඵලය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක වර්ගඵලය";}
+
+s="<tr><th>දිග</th><th>පළල</th><th>වර්ගඵලය</th></tr><tr id='tttt0'><th id='tt0'>"+a+"</th><th>"+1+"</th><th id='ttt0'>"+a+"</th></tr>";
+
+abox.innerHTML="දිග     = ඒකක "+a;
+bbox.innerHTML="පළල    = ඒකක "+h;
+areabox1.innerHTML="වර්ගඵලය = "+a+" &times; "+h;
+areabox2.innerHTML="වර්ගඵලය = වර්ග ඒකක "+a*h;
+}
+
+function dw(){
+mm+=20;if(mm>440)mm=440;
+myrect.setAttribute('height',mm);
+
+a=eval((nn/20));
+tx2.innerHTML=""+a;
+//ln2.setAttribute("x1",nn+20);
+//ln2.setAttribute("x2",nn+20);
+tx2.setAttribute("x",(nn+20)/2);
+lin.setAttribute('y1',mm+40);
+lin2.setAttribute('y1',mm+40);
+lin2.setAttribute('y2',mm+40);
+tx.setAttribute("y",(mm+60)/2);
+h=mm/20;
+tx.innerHTML=h;
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක වර්ගඵලය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක වර්ගඵලය";}
+
+
+abox.innerHTML="දිග     = ඒකක "+a;
+bbox.innerHTML="පළල    = ඒකක "+h;
+areabox1.innerHTML="වර්ගඵලය = "+a+" &times; "+h;
+areabox2.innerHTML="වර්ගඵලය = වර්ග ඒකක "+a*h;
+}
+
+function uup(){
+mm-=20;if(mm<20)mm=60;
+myrect.setAttribute('height',mm);
+
+a=eval((nn/20));
+tx2.innerHTML=""+a;
+//ln2.setAttribute("x1",nn+20);
+//ln2.setAttribute("x2",nn+20);
+tx2.setAttribute("x",(nn+20)/2);
+lin.setAttribute('y1',mm+40);
+lin2.setAttribute('y1',mm+40);
+lin2.setAttribute('y2',mm+40);
+tx.setAttribute("y",(mm+60)/2);
+h=mm/20;
+tx.innerHTML=h;
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක වර්ගඵලය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක වර්ගඵලය";}
+
+
+abox.innerHTML="දිග     = ඒකක "+a;
+bbox.innerHTML="පළල    = ඒකක "+h;
+areabox1.innerHTML="වර්ගඵලය = "+a+" &times; "+h;
+areabox2.innerHTML="වර්ගඵලය = වර්ග ඒකක "+a*h;
+}
+
+
+
+
+
+
+
+
+
+
+
+var n=0;var m=0;var w=0;var z=0;
+
+function str(){
+
+btn.disabled=true;
+bt1.disabled=true;bt2.disabled=true;
+bt3.disabled=true;bt4.disabled=true;
+var t=setTimeout("str()",300);
+n+=1;var c=n;
+
+var ww=myrect.getAttribute('width');
+var hh=myrect.getAttribute('height');
+gg.innerHTML+="<rect x="+n*20+" y="+(m+40)+" width=20 height=20 fill='yellow' style='opacity:0.5'/>";
+
+act1.innerHTML=s;
+eval('tt'+m).innerHTML=n;
+eval('ttt'+m).innerHTML=((m/20)+1)*c;
+eval('tttt'+m).bgColor='#ff8';
+if((n)*20>=ww){m+=20;n=0;s+="<tr id='tttt"+m+"'><th id='tt"+m+"'>"+c+"</th><th>"+((m/20)+1)+"</th><th id='ttt"+m+"'>"+((m/20)+1)*c+"</th></tr>";  }
+
+
+
+if((m)>=hh ){clearTimeout(t);  
+act2.style.display='block';
+}
+
+
+}
+
+
+function trang(){
+if(a==h){hed.innerHTML="දිග &times; දිග"}else{
+hed.innerHTML="(දිග  &times; පළල)";
+}
+}
+
+function trang2(){
+if(a==h){hed.innerHTML="සමචතුරස්‍රයක වර්ගඵලය";}else{
+hed.innerHTML="ඍජුකෝණාස්‍රයක වර්ගඵලය";
+}
+}
+
+
+</script>
+
+
+
+
+
+<script>
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ඍජුකෝණාස්‍රයක වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" >
+<table border=1 id='act1' width='120px' style='font-size:13px;border-collapse:collapse'></table>
+<span id="act2" style='position:absolute;top:50px;left:150px;display:none;font-size:15px'>
+
+<pre id='abox'>දිග     = ඒකක 5</pre>
+<pre id='bbox'>පළල    = ඒකක 4</pre>
+<pre id='areabox1'>වර්ගඵලය = 5 &times; 4</pre>
+<pre id='areabox2' style='color:brown'>වර්ගඵලය =  වර්ග ඒකක 20</pre>
+</span>
+<button onclick='str()' style='position:absolute;top:450px;left:200px' id='btn'>වර්ගඵලය</button>
+
+<form><input type="submit" value="නැවත" style='position:absolute;top:450px;left:280px' /></form>
+
+</pre></span>
+<button style='position:absolute;top:450px;left:20px;cursor:pointer;font-size:20px' 
+onclick='rig()'  id='bt1' title="දිග වැඩි කරන්න" >&#10145;</button>
+
+<button onclick='lef()' style='position:absolute;top:452px;left:60px;transform: rotate(-180deg);cursor:pointer;font-size:20px' id='bt2' title="දිග අඩු කරන්න">&#10145; </button>
+
+<button onclick='uup()'  style='position:absolute;top:452px;left:140px;transform: rotate(-90deg);cursor:pointer;font-size:20px'  id='bt3' title="පළල අඩුකරන්න" >&#10145;</button>
+<button onclick='dw()'  style='position:absolute;top:452px;left:100px;transform: rotate(90deg);cursor:pointer;font-size:20px' id='bt4' title="පළල වැඩි කරන්න" >&#10145;</button>
+</div>
+
+
+</div>
+
+
+
+</body></html>

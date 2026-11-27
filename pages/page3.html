@@ -1,0 +1,145 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer11'  >
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+<g id='box'></g>
+<g id= 'box2' transform='translate(140,-140)' style='display:none'>
+
+<text x=5 y=360 id="tx1" >උස(h)</text>
+<line x1=55 y1=320 x2=65 y2=320 stroke='blue' id="lin2" />
+
+<line x1=55 y1=410 x2=65 y2=410 stroke='blue'  />
+
+<text x=173 y=478 id="tx2">දිග</text>
+
+<line x1=120 y1=460 x2=120 y2=470 stroke='blue'  />
+<line x1=220 y1=460 x2=220 y2=470 stroke='blue' id="lin1" />
+
+<path d='M20,380 10,380 90,440 100,440' stroke='blue' fill='none' />
+<text x=-5 y=420 >ආධාරකය</text>
+<path d="M80,320 180,320 140,380 40,380 80,320" style='stroke:gray;fill:#f55;fill-opacity: 0.4; 'id='pth4'/> 
+<path d="M40,380 120,440 80,320  40,380" style='stroke:gray;fill:#5f5;fill-opacity: 0.6; 'id='pth1'/>
+<path d="M140,380 220,440 180,320  140,380" style='stroke:gray;fill:#5f5;fill-opacity: 0.6; 'id='pth2'/>
+
+<path d="M80,320 180,320 220,440  120,440 80,320" style='stroke:gray;fill:#f55;fill-opacity: 0.6; 'id='pth3'/>
+
+<line x1=80 y1=320 x2=80 y2=410 stroke='black' stroke-dasharray='5,5' id='hline'  />
+<circle cx=80 cy=410 r=3 fill='gray' />
+</g>
+
+<defs>
+<linearGradient id="mycol">
+<stop offset="10%" style="stop-color:#ccc;"/>
+<stop offset="50%" style="stop-color: white;"/>
+<stop offset="100%" style="stop-color: #ccc;"/> </linearGradient>
+</defs>
+<defs>
+<radialGradient id="mycol2">
+<stop offset="10%" style="stop-color:#fff;"/>
+
+<stop offset="100%" style="stop-color: #ccc;"/> </linearGradient>
+</defs>
+</svg>
+</div>
+<script>
+function pic1(){
+box2.style.display='none';
+box.innerHTML="<path d='M 100,200 140,160 140,60 100,100 Z' stroke='gray' fill='#ccf' style='opacity:0.7' /><rect x=140 y=60 width=200 height=100 stroke='gray' stroke-width='2px' fill='#ccf' /><rect x=100 y=100 width=200 height=100 stroke='gray' stroke-width='2px' fill='#ccf' style='opacity:0.5'/><path d='M 140,60 340,60 300,100 100,100 Z' stroke='gray' fill='#fcf' style='opacity:0.5' /><path d='M 300,100 340,60 340,160 300,200 Z' stroke='gray' fill='#ccf' style='opacity:0.5' /><path d='M 340,160 300,200 100,200 140,160 Z' stroke='gray' fill='#ccf' style='opacity:0.5' /><text x=330 y=180 >පළල</text><text x=210 y=215 >දිග</text><text x=350 y=110 >උස</text><text x=120 y =250  style='font-size:30px'  fill='blue'>ඝනකාභය</text> <text x=50 y=290  style='font-size:20px'  ><tspan> සම්මුඛ පැති වර්ගඵලයෙන් සමානවූද </tspan> <tspan x=50 y=320> සියලු මුලු ඍජුකෝණ වූ ද ඝන වස්තුව.</tspan></text>" 
+imag.src="../images/break.gif";
+tt.innerHTML="ගඩොලය";
+}
+function pic2(){
+box2.style.display='none';
+box.innerHTML="<path d='M 100,200 140,160 140,60 100,100 Z' stroke='gray' fill='#ccf' style='opacity:0.7' /><rect x=140 y=60 width=100 height=100 stroke='gray' stroke-width='2px' fill='#ccf' /><rect x=100 y=100 width=100 height=100 stroke='gray' stroke-width='2px' fill='#ccf' style='opacity:0.5'/><path d='M 140,60 240,60 200,100 100,100 Z' stroke='gray' fill='#fcf' style='opacity:0.5' /><path d='M 200,100 240,60 240,160 200,200 Z' stroke='gray' fill='#ccf' style='opacity:0.5' /><path d='M 240,160 200,200 100,200 140,160 Z' stroke='gray' fill='#ccf' style='opacity:0.5' /><text x=120 y =250  style='font-size:30px'  fill='blue'>ඝනකය</text> <text x=50 y=290  style='font-size:20px'  ><tspan> සියලු  පැති වර්ගඵලයෙන් සමානවූද </tspan> <tspan x=50 y=320> සියලු මුලු ඍජුකෝණ වූ ද ඝන වස්තුව.</tspan></text>" 
+imag.src="../images/cube.png";
+tt.innerHTML="දාදු කැටය";
+}
+function pic4(){
+box2.style.display='none';
+box.innerHTML="<ellipse cx=250 cy=102 rx=91 ry=22 fill='#ccc' stroke='gray' /><path d='M 160,100 160,360 Q250,390   340,360 M340,360 340,100 Q250,120  160,100'  stroke='gray' stroke-width='2px' fill='url(#mycol)' /><circle cx=250 cy=98 r=3 fill='gray' /><line x1=250 y1=98 x2=340 y2=98 stroke='gray' /><text x=180 y =400  style='font-size:30px'  fill='blue'>සිලින්ඩරය</text> <text x=50 y=440  style='font-size:20px'  > ඍජු වෘත්තාකාර සිලින්ඩරය.  වක්‍ර පෘෂ්ඨයක් හා</text><text x=50 y=470  style='font-size:20px'  > වෘත්තාකාර පෘෂ්ඨ දෙකක් (මුදුන හා පතුල) සහිතය.</text><text x=270 y=94> අරය( r) </text><text x=100 y=250 >උස (h) </text><line x1=150 y1=100 x2=150 y2=360 stroke='gray' />" 
+imag.src="../images/ceylinder.gif";
+tt.innerHTML="ජෑම් ටින්එක";
+}
+
+function pic5(){
+box2.style.display='none';
+box.innerHTML="<ellipse cx=250 cy=360 rx=90 ry=15 fill='#ccc' stroke='gray' /><path d='M160,360 250,100 340,360' stroke='gray' fill='none'/><path d='M 250,100 160,360 Q250,390 340,360 M340,360 250,100 '  stroke='none' stroke-width='2px' fill='url(#mycol)' style='opacity:0.5' /><circle cx=250 cy=360 r=3 fill='gray' /><line x1=250 y1=360 x2=340 y2=360 stroke='gray' /><text x=180 y =410  style='font-size:30px'  fill='blue'>කේතුව</text> <text x=50 y=440  style='font-size:20px'  > පුනීල හැඩය. වක්‍රපෘෂ්ඨයක් හා වෘත්තාකාර පතුලක් ඇත.</text><text x=270 y=380> අරය( r) </text><text x=100 y=250 >උස (h) </text><line x1=150 y1=100 x2=150 y2=360 stroke='gray' />" 
+imag.src="../images/cone2.gif";
+tt.innerHTML="අයිස්ක්‍රීම් කෝනය ";
+}
+function pic6(){
+box2.style.display='none';
+box.innerHTML="<circle cx=240 cy=240 r=100 stroke='gray' fill='url(#mycol2)' /><text x=180 y =400  style='font-size:30px'  fill='blue'>ගෝලය</text> <text x=180 y=440  style='font-size:20px' > වක්‍ර පෘෂ්ඨයක් පමණක් ඇත.</text><text x=250 y=380> අරය( r) </text><line x1=240 y1=360 x2=340 y2=360 stroke='gray' />";
+imag.src="../images/ball.gif";
+tt.innerHTML="බෝලය";
+}
+function pic3(){
+box2.style.display='block'
+box.innerHTML="<text x=180 y =400  style='font-size:30px'  fill='blue'>(ත්‍රිකෝණ)ප්‍රිස්මය</text> <text x=50 y=440  style='font-size:20px'  >හරස්කඩ ත්‍රිකෝණයකකි. එකාකාරී දිගක් ඇත.</text>"; 
+imag.src="../images/prisem.gif";
+tt.innerHTML="වීදුරු ප්‍රිස්මය";
+}
+</script>
+<div class="sty" id="hed" style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">ඝන වස්තු  හඳුනා ගන්න.</div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" >
+<br>
+<button onclick='pic1()' style='width:120px'>ඝනකාභය </button><br><br>
+<button onclick='pic2()' style='width:120px'>ඝනකය</button><br><br>
+<button onclick='pic3()' style='width:120px'>ප්‍රිස්මය</button><br><br>
+<button onclick='pic4()' style='width:120px'>සිලින්ඩරය</button><br><br>
+<button onclick='pic5()' style='width:120px'>කේතුව</button><br><br>
+<button onclick='pic6()' style='width:120px'>ගෝලය</button><br><br>
+
+<form><input type="submit" value="නැවත" style='position:absolute;top:450px;left:10px;width:120px' /></form>
+
+</pre></span>
+
+<img id='imag' style='position:absolute;top:70px;left:150px' />
+<span id='tt' style='position:absolute;top:370px;left:180px;font-size:24px' ></span>
+</div>
+
+
+
+</body></html>

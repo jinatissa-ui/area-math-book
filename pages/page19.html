@@ -1,0 +1,363 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+.flip1 {	 
+	transition: transform 0.8s;
+	transform-style: preserve-3d;
+	transform: rotateX(-84deg);
+	transform-origin: 0% 105% ;
+	
+}
+.flip3 {	 
+	transition: transform 0.8s;
+	transform-style: preserve-3d;
+	transform: rotateX(-86deg);
+	transform-origin: 0% -5% ;
+	
+}
+
+.flipn1 {	
+	transition: transform 0.8s;
+	transform-style: preserve-3d;
+	transform: rotateX(0deg);
+	transform-origin:0% 105% ;
+	}
+	
+	.flipn2 {	 
+	//position: absolute;
+  	//width: 100%;
+  	height: 100%;
+  	transition: transform 0.8s;
+  	transform-style: preserve-3d;
+	transform: rotateY(-180deg);
+	transform-origin: right center;
+	transform-origin: 107% 0%;
+	background-color:#ccc;
+	}
+	.flipn22 {	 
+	//position: absolute;
+  	//width: 100%;
+  	transition: transform 0.8s;
+  	transform-style: preserve-3d;
+	transform: rotateY(-180deg);
+	transform-origin: left center;
+	
+	}
+	
+	
+	
+	
+	.flipn3 {	 
+	transition: transform 0.8s;
+	transform-style: preserve-3d;
+	transform: rotateX(0deg);
+	transform-origin:0% -5% ;
+	}
+	.flipn4 {	 
+	
+  	height: 100%;
+  	transition: transform 0.8s;
+  	transform-style: preserve-3d;
+	transform: rotateY(0deg);
+	transform-origin: left center;
+	transform-origin: 0% 0%;
+	
+	}
+	.flipn44 {	 
+	
+  	transition: transform 0.8s;
+  	transform-style: preserve-3d;
+	transform: rotateY(0deg);
+	transform-origin: right center;
+	
+	}
+
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+10){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",600);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	};
+	
+</script>
+
+</g> 
+<g id='h1' style='display:none'>
+ <line x1=10 y1=160 x2=30 y2=160 stroke='blue' />
+ <line x1=10 y1=360 x2=30 y2=360 stroke='blue' />
+ <line x1=20 y1=160 x2=20 y2=360 stroke='blue' />
+ <line x1=20 y1=250 x2=20 y2=270 stroke='white' />
+ <text x=5 y=260 >h=20</text>
+ </g>
+ <g id='h2' >
+ <line x1=150 y1=160 x2=170 y2=160 stroke='blue' />
+ <line x1=150 y1=360 x2=170 y2=360 stroke='blue' />
+ <line x1=160 y1=160 x2=160 y2=360 stroke='blue' />
+ <line x1=160 y1=250 x2=160 y2=270 stroke='white' />
+ <text x=145 y=260 >h=20</text>
+ </g>
+ <g id='r3' >
+ <line x1=180 y1=370 x2=180 y2=390 stroke='blue' />
+ <line x1=320 y1=370 x2=320 y2=390 stroke='blue' />
+ <line x1=180 y1=380 x2=320 y2=380 stroke='blue' />
+ <line x1=220 y1=380 x2=280 y2=380 stroke='white' />
+ <text x=230 y=385 >d = 14</text>
+ </g>
+ 
+ 
+ <g id='r1' style='display:none'>
+ <line x1=155 y1=90 x2=165 y2=90 stroke='blue' />
+ <line x1=155 y1=160 x2=165 y2=160 stroke='blue' />
+ <line x1=160 y1=90 x2=160 y2=160 stroke='blue' />
+ <text x=120 y=130 >r = 7</text>
+ </g>
+ <g id='r2' style='display:none'>
+ <line x1=155 y1=360 x2=165 y2=360 stroke='blue' />
+ <line x1=155 y1=430 x2=165 y2=430 stroke='blue' />
+ <line x1=160 y1=360 x2=160 y2=430 stroke='blue' />
+ <text x=120 y=400 >r = 7</text>
+ </g>
+</svg></div>
+
+<script>
+var n=0;
+function top1(){
+n=n+1;
+box1.setAttribute('class','flipn1');
+ar2.style.display='block';
+arr2.style.display='none';
+r1.style.display='block';
+
+abox1.innerHTML=" = 22/7 &times; 7 &times 7 (&pi;r&sup2;)";
+abox2.innerHTML=" = වර්ග ඒකක 154";
+if(n==3){
+arbox1.innerHTML= " = 2&pi;rh + &pi;r&sup2; +  &pi;r&sup2;";
+arbox2.innerHTML= " = 880 + 154 + 154  = ව.ඒ. 1188";
+}
+}
+function lef1(){
+n=n+1;
+h1.style.display='block';
+h2.style.display='none';
+box2.style.background='#ccc';
+box2.setAttribute('class','flipn2');
+box22.setAttribute('class','flipn22');
+bx.style.width='180px';
+ar1.style.display='block';
+arr1.style.display='none';
+
+cbox1.innerHTML=" = 2 &times; 22/7 &times; 7 &times; 20 (2&pi;rh)";
+cbox2.innerHTML=" = වර්ග ඒකක 880";
+if(n==3){
+arbox1.innerHTML= " = 2&pi;rh + &pi;r&sup2; + &pi;r&sup2;";
+arbox2.innerHTML= " = 880 + 154 + 154  = ව.ඒ. 1188";
+}
+}
+
+
+function bot1(){
+n=n+1;
+box3.setAttribute('class','flipn3');
+ar3.style.display='block';
+arr3.style.display='none';
+r2.style.display='block';
+r3.style.display='none';
+bbox1.innerHTML=" = 22/7 &times; 7 &times 7 (&pi;r&sup2;)";
+bbox2.innerHTML=" = වර්ග ඒකක 154";
+if(n==3){
+arbox1.innerHTML= " = 2&pi;rh + &pi;r&sup2; + &pi;r&sup2;";
+arbox2.innerHTML= " = 880 + 154 + 154  = ව.ඒ. 1188";
+}
+}
+function top2(){
+n=n-1;
+r1.style.display='none';
+box1.setAttribute('class','flip1');
+arr2.style.display='block';
+ar2.style.display='none';
+abox1.innerHTML="&nbsp;";
+abox2.innerHTML="&nbsp;";
+arbox1.innerHTML="&nbsp;";
+arbox2.innerHTML="&nbsp;";
+
+}
+function lef2(){
+n=n-1;
+h2.style.display='block';
+h1.style.display='none';
+box2.style.backgroundImage='-webkit-linear-gradient(left, #ccc,white, gray)';
+box2.style.backgroundImage='-moz-linear-gradient(left, #ccc,white, gray)';
+box2.setAttribute('class','flipn4');
+box22.setAttribute('class','flipn44');
+
+bx.style.width='140px';
+arr1.style.display='block';
+ar1.style.display='none';
+cbox1.innerHTML="&nbsp;";
+cbox2.innerHTML="&nbsp;";
+arbox1.innerHTML="&nbsp;";
+arbox2.innerHTML="&nbsp;";
+}
+
+
+function bot2(){
+n=n-1;
+box3.setAttribute('class','flip3');
+arr3.style.display='block';
+ar3.style.display='none';
+r3.style.display='block';
+r2.style.display='none';
+bbox1.innerHTML="&nbsp;";
+bbox2.innerHTML="&nbsp;";
+arbox1.innerHTML="&nbsp;";
+arbox2.innerHTML="&nbsp;";
+}
+
+
+
+
+
+
+function trang(){
+hed.innerHTML="වක්‍ර පෘෂ්ඨය -  2&pi;rh (පරිධිය  &times; උස) &nbsp; &nbsp; මුදුන හා පතුළ -  &pi;r&sup2; &times; 2";
+}
+
+function trang2(){
+hed.innerHTML="සිලින්ඩරයක පෘෂ්ඨ   වර්ගඵලය";
+}
+	
+
+
+</script>
+
+
+
+<script>
+
+</script>
+
+  <div style="position:absolute;top:82px;left:200px">
+
+<div style="position:relative;width:140px;height:140px; background: #ccc;border:solid thin gray;border-radius:70px; background-image: -webkit-radial-gradient( white, white,
+#ccc);
+ background-image: -moz-radial-gradient( white, #ccc,
+#bbb);" id='box1' class='flip1'>
+<div style='position:relative;top:19px;left:19px;width:100px;height:100px;border-radius:50px;border:solid thin gray;font-size:26px' ><br>&nbsp;&nbsp; &nbsp;මුදුන</div>
+</div>
+
+<div style="position:absolute;top:343px;width:140px;height:140px; background: #ccc;border:solid thin gray;border-radius:70px;background-image: -webkit-radial-gradient( white, white,
+#ccc);
+ background-image: -moz-radial-gradient( white, #ccc,
+#bbb);" id='box3' class='flip3'>
+<div style='position:relative;top:19px;left:19px;width:100px;height:100px;border-radius:50px;border:solid thin gray;;font-size:26px' ><br>&nbsp;&nbsp; &nbsp;පතුළ</div>
+</div>
+
+
+
+
+
+
+<div style="position:relative;top:0px;width:140px;height:200px; background: #ccc;border-top:solid thin gray;border-bottom:solid thin gray;border-right:solid thin gray" id='box22' class=''>
+
+</div>
+<div style="position:absolute;top:142px;width:142px;height:200px; background: #ccc;border-top:solid thin gray;border-bottom:solid thin gray;border-right:solid thin gray;text-align:left" id='bx' >&nbsp; &nbsp; &larr; &nbsp; පරිධිය &nbsp; &nbsp; &rarr;<br> &nbsp; &nbsp; &nbsp;2&pi;r = ඒකක 44 <br><br><br><br> 
+<font size=5 >&nbsp; &nbsp;වක්‍ර පෘෂ්ඨය</font> 
+</div>
+
+<div style="position:absolute;top:142px;width:140px;height:200px; background: #ccc;border-top:solid thin gray;border-bottom:solid thin gray;border-left:solid thin gray;background-image: -moz-linear-gradient(left, #ccc,white, gray);
+   background-image: -webkit-linear-gradient(left, #ccc,white, gray);" id='box2' class='flip2'>
+
+</div>
+<h1 style='position:absolute;top:20px;left:200px;width:80px;cursor:pointer;font-size:70px;' onclick='lef1()' id='arr1'>&#10145;</h1>
+<h1 style='position:absolute;top:-20px;left:125px;width:80px;cursor:pointer;font-size:70px;transform: rotate(-90deg);' onclick='top1()' id='arr2'>&#10145;</h1>
+<h1 style='position:absolute;top:290px;left:135px;width:80px;cursor:pointer;font-size:70px;transform: rotate(90deg);' onclick='bot1()' id='arr3'>&#10145;</h1>
+
+
+<h1 style='position:absolute;top:30px;left:190px;width:80px;cursor:pointer;font-size:70px;transform: rotate(180deg);color:gray;display:none' onclick='lef2()' id='ar1'>&#10145;</h1>
+<h1 style='position:absolute;top:-15px;left:135px;width:80px;cursor:pointer;font-size:70px;transform: rotate(90deg);color:gray;display:none' onclick='top2()' id='ar2'>&#10145;</h1>
+<h1 style='position:absolute;top:280px;left:125px;width:80px;cursor:pointer;font-size:70px;transform: rotate(-90deg);color:gray;display:none' onclick='bot2()' id='ar3'>&#10145;</h1>
+
+
+
+
+</div>      
+               
+
+        
+
+	 
+        	
+		
+		
+		
+		
+		
+		
+
+
+
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">සිලින්ඩරයක පෘෂ්ඨ   වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<font color='blue'>වක්‍ර පෘෂ්ඨයේ වර්ගඵලය(ඍජුකෝණාස්‍රය) </font>
+<pre id='cbox1'></pre>
+<pre id='cbox2' style='color:brown'> </pre>
+<font color='blue'>පතුළේ වර්ගඵලය(වෘත්තය)</font>
+<pre id='bbox1'></pre>
+<pre id='bbox2' style='color:brown'> </pre>
+<font color='blue'>මුදුනේ වර්ගඵලය(වෘත්තය) </font>
+<pre id='abox1'></pre>
+<pre id='abox2' style='color:brown'> </pre>
+<font color='blue'>ඝන සිලින්ඩරයක මුලු පෘෂ්ඨ වර්ගඵලය </font>
+<pre id='arbox1'></pre>
+<pre id='arbox2' style='color:brown'></pre>
+
+</span>
+
+<div style='position:absolute;top:470px'>
+
+
+<form><input type="submit" value="නැවත"  /></form>
+</div>
+
+</div>
+
+
+
+</body></html>

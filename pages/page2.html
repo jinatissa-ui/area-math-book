@@ -1,0 +1,100 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:500px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=500px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer11'  >
+<script>
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<500;i=i+20){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",500);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+<g id= 'box'></g>
+
+
+
+</svg>
+</div>
+<script>
+function pic1(){
+box.innerHTML="<rect x=100 y=100 width=200 height=100 stroke='red' stroke-width='2px' fill='none' /><text x=180 y=90 >දිග</text><text x=310 y=150 >පළල</text><text x=120 y =250  style='font-size:30px'  fill='blue'>ඍජුකෝණාස්‍රය</text> <text x=50 y=290  style='font-size:20px'  ><tspan> සම්මුඛ පාද සමාන්තරවූ ද  සමානවූද </tspan> <tspan x=50 y=320> සියලු කෝණ ඍජුකෝණ වූ ද චතුරස්‍රය.</tspan></text>" 
+
+}
+function pic2(){
+box.innerHTML="<rect x=100 y=100 width=100 height=100 stroke='red' stroke-width='2px' fill='none' /><text x=120 y =250  style='font-size:30px'  fill='blue'>සමචතුරස්‍රය</text> <text x=50 y=290  style='font-size:20px'  ><tspan> සම්මුඛ පාද සමාන්තරවූ ද සියලු පාද  සමානවූද </tspan> <tspan x=50 y=320> සියලු කෝණ ඍජුකෝණ වූ ද චතුරස්‍රය.</tspan></text>" 
+
+}
+function pic3(){
+box.innerHTML="<path d='M 140,40 340,40 300,140 100,140 Z'  stroke='red' stroke-width='2px' fill='none' /><text x=120 y =180  style='font-size:30px'  fill='blue'>සමාන්තරාස්‍රය - රොම්බාභය</text> <text x=50 y=230  style='font-size:20px'  > සම්මුඛ පාද සමාන්තරවූ ද   සමානවූද  චතුරස්‍ර.</text> <path d='M 140,260 240,260 200,350 100,350 Z'  stroke='red' stroke-width='2px' fill='none' /><text x=120 y =400  style='font-size:30px'  fill='blue'>සමාන්තරාස්‍රය - රොම්බසය</text> <text x=50 y=440  style='font-size:20px'  > සම්මුඛ පාද සමාන්තරවූ ද   පාද සියල්ල සමානවූද  චතුරස්‍ර.</text>" 
+
+}
+
+function pic4(){
+box.innerHTML="<path d='M 200,100 300,100 350,200 100,200 Z'  stroke='red' stroke-width='2px' fill='none' /><text x=120 y =250  style='font-size:30px'  fill='blue'>ත්‍රපීසියම</text> <text x=50 y=290  style='font-size:20px'  ><tspan> සම්මුඛ පාද යුගලයක් පමණක් සමාන්තරවූ </tspan> <tspan x=50 y=320> චතුරස්‍රය.</tspan></text>" 
+
+}
+function pic5(){
+box.innerHTML="<path d='M 100,20  240,100 40,100 Z'  stroke='red' stroke-width='2px' fill='none' /><text x=180 y =40  style='font-size:30px'  fill='blue'>ත්‍රිකෝණය - විෂම පාද</text> <text x=250 y=100  style='font-size:20px'  > පාද අසමානවූ ත්‍රිකෝණ.</text> <path d='M 100,140 160,280 40,280  Z'  stroke='red' stroke-width='2px' fill='none' /><text x=180 y =220  style='font-size:30px'  fill='blue'>ත්‍රිකෝණය - සමද්විපාද</text> <text x=180 y=280  style='font-size:20px'  > පාද දෙකක් සමානවූ ත්‍රිකෝණ.</text><path d='M 100,350 150,440 50,440  Z'  stroke='red' stroke-width='2px' fill='none' /><text x=180 y =380  style='font-size:30px'  fill='blue'>ත්‍රිකෝණය - සමපාද</text> <text x=180 y=440  style='font-size:20px'  > පාද තුනම සමානවූ ත්‍රිකෝණ.</text>" 
+
+}
+function pic6(){
+box.innerHTML="<circle cx=200 cy=140 r=100  stroke='red' stroke-width='2px' fill='none' /> <circle cx=200 cy=140 r=3 /> <text x=300 y =160  style=''  fill='blue'>&larr; පරිධිය</text><text x=210 y =160  style=''  fill='blue'>&nwarr; කේන්ද්‍රය</text><text x=120 y =300  style='font-size:30px'  fill='blue'>වෘත්තය</text> <text x=50 y=340  style='font-size:20px'  > කේන්ද්‍රයේ සිට පරිධියට ඇති දුර අරය (r) වේ.</text><text x=50 y=370  style='font-size:20px'  > විශ්කම්භය (d) අරය(r) මෙන් දෙගුණයකි. d = 2r </text><line x1=200 y1=140 x2=300 y2= 140 stroke='blue' /> <text x=250 y=135>r</text>" 
+
+}
+</script>
+<div class="sty" id="hed" style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">තලරූප හඳුනා ගන්න.</div>
+
+<div  style="position:absolute;top:65px;left:528px;font-size:18px;border:solid thin;border-radius:5px;width:340px;height:480px;padding:10px;background:#ffefef" >
+<br>
+<button onclick='pic1()' style='width:120px'>ඍජුකෝණාස්‍රය </button><br><br>
+<button onclick='pic2()' style='width:120px'>සමචතුරස්‍රය</button><br><br>
+<button onclick='pic3()' style='width:120px'>සමාන්තරාස්‍රය</button><br><br>
+<button onclick='pic4()' style='width:120px'>ත්‍රපීසියම</button><br><br>
+<button onclick='pic5()' style='width:120px'>ත්‍රිකෝණය</button><br><br>
+<button onclick='pic6()' style='width:120px'>වෘත්තය</button><br><br>
+<form><input type="submit" value="නැවත" style='position:absolute;top:450px;left:10px;width:120px' /></form>
+
+</pre></span>
+
+
+<span id='ttx'></span>
+</div>
+
+
+
+</body></html>

@@ -1,0 +1,195 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body>
+<div style='position:absolute;top:65px;left:20px;width:600px;height:500px;border:solid thin;border-radius:5px;
+	' onmousemove='test(event)' >
+<svg width=600px height=500px  onmouseup='ups2()' style='background:white'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<600;i=i+10){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<600;i=i+10){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",600);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+</script>
+
+</g> 
+
+<text x=67 y=480 id="tx1">0</text>
+<line x1=70 y1=420 x2=70 y2=460 stroke='blue'  />
+<line x1=70 y1=420 x2=70 y2=460 stroke='blue' id="lin" />
+
+<text x=137 y=395 style="font-size:12px;fill:blue">1</text>
+<text x=207 y=395 style="font-size:12px;fill:blue">2</text>
+<text x=277 y=395 style="font-size:12px;fill:blue">3</text>
+<text x=347 y=395 style="font-size:12px;fill:blue">4</text>
+<text x=417 y=395 style="font-size:12px;fill:blue">5</text>
+<text x=487 y=395 style="font-size:12px;fill:blue">6</text>
+
+
+<text x=286 y=415 style="font-size:20px">&pi;</text>
+<text x=502 y=415 style="font-size:20px">2&pi;</text>
+<line x1=70 y1=370 x2=70 y2=380 stroke='blue' id="ln" />
+<line x1=140 y1=370 x2=140 y2=380 stroke='blue' id="ln2" />
+<line x1=210 y1=370 x2=210 y2=380 stroke='blue' id="ln2" />
+<line x1=280 y1=370 x2=280 y2=380 stroke='blue' id="ln2" />
+<line x1=350 y1=370 x2=350 y2=380 stroke='blue' id="ln2" />
+<line x1=420 y1=370 x2=420 y2=380 stroke='blue' id="ln2" />
+<line x1=490 y1=370 x2=490 y2=380 stroke='blue' id="ln2" />
+
+<line x1=70 y1=370 x2=70 y2=400 stroke='red' id="ln2" />
+<line x1=290 y1=370 x2=290 y2=400 stroke='red' id="ln2" />
+<line x1=510 y1=370 x2=510 y2=400 stroke='red' id="ln2" />
+
+<line x1=560 y1=370 x2=560 y2=380 stroke='blue' id="ln2" />
+
+
+
+<g id='g1'>
+<circle cx=70 cy=300 r=70 style='stroke:red;fill:yellow;fill-opacity: 0.3; ' id=''/>
+<path d="M 70,300 70,370" stroke='red'  id='pth1'/>
+
+<circle cx=70 cy=300 r=3   />
+
+
+<circle cx=70 cy=370 r=3 id='circ' fill='red'/>
+<use xlink:href="#circ" transform="rotate(60, 70, 300)" /> 
+<use xlink:href="#circ" transform="rotate(120, 70, 300)" /> 
+<use xlink:href="#circ" transform="rotate(180, 70, 300)" /> 
+<use xlink:href="#circ" transform="rotate(240, 70, 300)" /> 
+<use xlink:href="#circ" transform="rotate(300, 70, 300)" />
+ 
+<animateTransform id='ani'
+	
+	type="rotate"
+	from="0 70 300" to="360 70 300"
+    begin="0s" dur="30s"
+ 
+    />
+
+   <animateMotion id='ani2'
+    
+      begin="0s" dur="30s" 
+      />
+
+   
+
+
+</g>
+
+
+<line x1=20 y1=370 x2= 620 y2= 370 stroke='black' />
+
+
+
+</svg>
+</div>
+<script>
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">වෘත්තයක පරිධිය </div>
+
+<div  style="position:absolute;top:65px;left:628px;font-size:18px;border:solid thin;border-radius:5px;width:240px;height:480px;padding:10px;background:#ffefef" ><span id="act">
+<pre id='abox'>වෘත්තයක පරිධිය යනු එහි 
+වටප්‍රමාණය (වටේ දිග) යි.
+අරය ඒකක 7 ක් වූ වෘත්තයක 
+වට භාගයක දිග ඒකක 22 කි.
+වටයේ දිග ඒකක 44 කි.
+ඉදිරියේ ඇති වෘත්තය
+කරකවා බලන්න.<font color='blue'>
+එබැවින් අරය ඒකක 1ක් වූ
+වෘත්තයක පරිධිය 22/7 මෙන්
+දෙගුණයකි. මෙම නියත අගය
+&pi; නමින් හඳුන්වයි.
+පරිධිය C නම් 
+C = 2&pi;r</font>
+&pi; = 22/7
+&pi; = 3.141592653589793
+</pre>
+<pre style='color:brown'>
+අරය r  = ඒකක 7 වෘත්තයක
+පරිධිය   = 2 &times; 22/7 &times; 7  
+       = ඒකක 44</pre>
+</span>
+
+
+
+
+
+
+
+</div>
+
+<button  style='position:absolute; top:530px;left:650px' onclick='rot()'>කරකවන්න</button>
+
+<button  style='position:absolute; top:530px;left:750px' onclick='rot2()' >දුවවන්න</button>
+<form>
+<input type='submit'  style='position:absolute; top:530px;left:820px' value='නැවත'/>
+</form>
+<script>
+function trang(){
+hed.innerHTML="2&pi;r";
+}
+
+function trang2(){
+hed.innerHTML="වෘත්තයක පරිධිය";
+}
+
+
+
+
+var trn=0;
+function rot(){
+trn++;if(trn>6){trn=0;g1.setAttribute('transform',"translate(70,300)")}
+g1.setAttribute('transform',"translate("+(0+(trn*(440/6)))+",0)rotate("+(trn*60)+" 70,300)")
+lin.setAttribute('x1',(70+(trn*(440/6))).toFixed(2))
+lin.setAttribute('y1',420)
+lin.setAttribute('x2',(70+(trn*(440/6))).toFixed(2))
+lin.setAttribute('y2',460);
+tx1.setAttribute('x',lin.getAttribute('x1'));
+tx1.innerHTML=(trn*(440/60)).toFixed(2);
+}
+
+function rot2(){
+ani.setAttribute('attributeName','transform' ) ; 
+
+ani2.setAttribute('path','M0,0  440 0');
+ani2.setAttribute('repeatCount',1);
+
+  g1.setAttribute('transform',"translate(440,0)") 
+}
+
+
+</script>
+</body></html>

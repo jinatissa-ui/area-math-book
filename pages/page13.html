@@ -1,0 +1,254 @@
+﻿
+<!DOCTYPE html>
+
+<html><head>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<style type="text/css">
+.sty{		
+	height:50px;
+	border:solid thin;
+	border-color:gray;
+	border-radius:5px;
+	background:linear-gradient(#e1f0f0,#d2d200);
+	font-size:30px;
+	text-align:center;
+	color:#b4002d;
+	text-shadow:2px 2px 2px yellow;
+}
+.sty:hover{background:yellow}
+
+</style></head><body >
+<div style='position:absolute;top:65px;left:20px;width:600px;height:500px;border:solid thin;border-radius:5px;
+	'  >
+<svg width=600px height=500px  onmouseup='ups2()' style='background:white' onmousemove='test(event)'>
+
+<g id='layer1'>
+<script>
+	for(i=0;i<600;i=i+10){
+	var a=document.createElementNS		('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",i);
+	a.setAttribute("y1",0);
+	a.setAttribute("x2",i);
+	a.setAttribute("y2",500);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	for(i=0;i<600;i=i+10){
+	var a=document.createElementNS	('http://www.w3.org/2000/svg','line');
+	a.setAttribute("x1",0);
+	a.setAttribute("y1",i);
+	a.setAttribute("x2",600);
+	a.setAttribute("y2",i);
+	a.setAttribute("stroke","#dedede");
+	layer1.appendChild(a);
+	}
+	
+</script>
+
+</g> 
+
+<g id='gg'
+
+
+</g>
+
+<circle cx=300 cy=350 r=71 style='stroke:#bbb;fill:none;stroke-width=2px ' />
+
+
+<circle cx=300 cy=350 r=3   />
+
+<rect x=200 y=100 width=220 height=70 stroke='black' fill='none' />
+
+
+<text x=305 y=190 style='font-size:20px' id='txt1'></text>
+ <text x=430 y=135 style='font-size:20px' id='txt2'></text>
+<text x=305 y=90 style='font-size:20px' id=''>22</text>
+ <text x=170 y=135 style='font-size:20px' id=''>7</text>
+
+
+
+</svg>
+</div>
+<script>
+window.onload=function(){
+for(i=1;i<25;i++){
+gg.innerHTML+="<path d='M300,350 300,420 Q290 420  282.5,418 L 300,350' style='stroke:#bbb; fill:yellow;fill-opacity: 0.7;cursor:pointer '  transform='rotate("+i*15+" 300 350)' id='sec"+i+"' onclick='sect"+i+"()' > <title>"+i+"</title></path>"
+}
+
+}
+var m=0
+function sect1(){
+sec1.setAttribute('transform','translate(-99 -180)rotate(180 300 350)');
+m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect2(){
+sec2.setAttribute('transform','translate(-80 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect3(){
+sec3.setAttribute('transform','translate(-80 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect4(){
+sec4.setAttribute('transform','translate(-62 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect5(){
+sec5.setAttribute('transform','translate(-62 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect6(){
+sec6.setAttribute('transform','translate(-44 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect7(){
+sec7.setAttribute('transform','translate(-44 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect8(){
+sec8.setAttribute('transform','translate(-26 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect9(){
+sec9.setAttribute('transform','translate(-26 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect10(){
+sec10.setAttribute('transform','translate(-8 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect11(){
+sec11.setAttribute('transform','translate(-8 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect12(){
+sec12.setAttribute('transform','translate(10 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect13(){
+sec13.setAttribute('transform','translate(10 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect14(){
+sec14.setAttribute('transform','translate(28 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect15(){
+sec15.setAttribute('transform','translate(28 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect16(){
+sec16.setAttribute('transform','translate(46 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect17(){
+sec17.setAttribute('transform','translate(46 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect18(){
+sec18.setAttribute('transform','translate(64 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect19(){
+sec19.setAttribute('transform','translate(64 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect20(){
+sec20.setAttribute('transform','translate(82 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect21(){
+sec21.setAttribute('transform','translate(82 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect22(){
+sec22.setAttribute('transform','translate(100 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+function sect23(){
+sec23.setAttribute('transform','translate(100 -180)rotate(180 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+function sect24(){
+sec24.setAttribute('transform','translate(118 -250)rotate(360 300 350)');m=m+1;
+if(m==24){txt1.innerHTML='&pi;r'; txt2.innerHTML='r';}
+}
+
+
+</script>
+<div class="sty" id="hed"style="position:absolute;top:8px;left:20px;width:870px;" onmousemove="trang()" onmouseout="trang2()"  onclick="abc()">වෘත්තයක වර්ගඵලය </div>
+
+<div  style="position:absolute;top:65px;left:628px;font-size:18px;border:solid thin;border-radius:5px;width:240px;height:480px;padding:10px;background:#ffefef" >
+<pre>
+වෘත්තයක වර්ගඵලය යනු එහි 
+ඇතුළත ප්‍රදේශය යි.
+අරය ඒකක 7 ක් වූ වෘත්තයක් 
+කුඩා වෘත්ත ඛණ්ඩවලට කඩා
+ඒවා ඒකක 22ක් දිග 7ක් පළල
+ඍජුකෝණාස්‍රයක අසුරා
+බලන්න. ඉදිරියේ ඇති 
+වෘත්තයේ  වෘත්ත ඛණ්ඩ මත 
+click කරන්න. (1 සිට 24)
+නැතහොත් 'යොදන්න' බටනය 
+භාවිත කරන්න.<font color='blue'>
+එබැවින් අරය ඒකක r වූ
+වෘත්තයක වර්ගඵලය &pi;r&times;r 
+පරිධිය A නම් 
+A = &pi;r&sup2;</font>
+&pi; = 22/7
+</pre>
+<pre style='color:brown'>
+අරය r  = ඒකක 7 වෘත්තයක
+වර්ගඵලය = 22/7 &times; 7 &times; 7  
+       = වර්ග ඒකක 154</pre>
+
+
+</div>
+
+<button  style='position:absolute; top:530px;left:650px' onclick='rot()'>යොදන්න</button>
+
+
+<form>
+<input type='submit'  style='position:absolute; top:530px;left:820px' value='නැවත'/>
+</form>
+
+
+<script>
+function trang(){
+hed.innerHTML="&pi;r&sup2;";
+}
+
+function trang2(){
+hed.innerHTML="වෘත්තයක වර්ගඵලය";
+}
+
+
+
+
+var trn=0;
+var n=0;
+function rot(){
+n++;if(n>24){n=1;
+txt1.innerHTML='&pi;r'; txt2.innerHTML='r'; }
+var ss=eval('sect'+n)
+ss();
+
+}
+
+function rot2(){
+
+}
+
+
+</script>
+</body></html>
